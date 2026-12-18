@@ -18,6 +18,7 @@ type Dossier = 'threxia' | 'shinzo' | null
 const GITHUB = 'https://github.com/PrinceJacob0812'
 const LINKEDIN = 'https://www.linkedin.com/in/prince-jacob-m'
 const EMAIL = 'princejacob454@gmail.com'
+const portraitSrc = `${import.meta.env.BASE_URL}assets/prince-jacob.webp`
 
 const projects: Project[] = [
   {
@@ -249,18 +250,26 @@ function App() {
   },[sectionIds,dossier,project])
 
   const onTouchStart=(e:React.TouchEvent)=>{
-    const t=e.touches[0];touchStart.current={x:t.clientX,y:t.clientY,time:Date.now()}
+    const target=e.target as HTMLElement
+    if(target.closest('a,button,input,textarea,select,[role="button"],.modal-backdrop')) { touchStart.current=null; return }
+    const t=e.touches[0]
+    touchStart.current={x:t.clientX,y:t.clientY,time:Date.now()}
   }
   const onTouchEnd=(e:React.TouchEvent)=>{
-    if(!touchStart.current)return
-    const t=e.changedTouches[0],dx=t.clientX-touchStart.current.x,dy=t.clientY-touchStart.current.y,duration=Date.now()-touchStart.current.time
-    if(Math.abs(dx)>74 && Math.abs(dx)>Math.abs(dy)*1.35 && duration<1000){
-      const active=sectionIds.reduce((best,id,i)=>{const el=document.getElementById(id);return el&&Math.abs(el.getBoundingClientRect().top)<Math.abs(document.getElementById(sectionIds[best])?.getBoundingClientRect().top??99999)?i:best},0)
-      const next=Math.max(0,Math.min(sectionIds.length-1,active+(dx<0?1:-1)))
-      navigate(sectionIds[next]);setMenuSignal(`GESTURE RECOGNIZED / ${dx<0?'NEXT':'PREVIOUS'} SCENE`)
-      if(navigator.vibrate)navigator.vibrate(12)
-    }
+    const start=touchStart.current
     touchStart.current=null
+    if(!start)return
+    const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y,duration=Date.now()-start.time
+    if(Math.abs(dx)<85 || Math.abs(dx)<Math.abs(dy)*1.5 || duration>850)return
+    const active=sectionIds.reduce((best,id,i)=>{
+      const rect=document.getElementById(id)?.getBoundingClientRect()
+      const distance=rect ? Math.abs(rect.top + rect.height/2 - window.innerHeight/2) : Infinity
+      const bestRect=document.getElementById(sectionIds[best])?.getBoundingClientRect()
+      const bestDistance=bestRect ? Math.abs(bestRect.top + bestRect.height/2 - window.innerHeight/2) : Infinity
+      return distance<bestDistance?i:best
+    },0)
+    const next=Math.max(0,Math.min(sectionIds.length-1,active+(dx<0?1:-1)))
+    if(next!==active){navigate(sectionIds[next]);setMenuSignal(`GESTURE RECOGNIZED / ${dx<0?'NEXT':'PREVIOUS'} SCENE`);if(navigator.vibrate)navigator.vibrate(12)}
   }
 
   return <div ref={rootRef} className="app-shell" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
@@ -283,7 +292,7 @@ function App() {
             </div>
             <div className="portrait-stage">
               <div className="portrait-orbit orbit-a"/><div className="portrait-orbit orbit-b"/>
-              <div className="portrait-frame"><img src="/assets/prince-jacob.webp" alt="Prince Jacob M wearing a black suit"/></div>
+              <div className="portrait-frame"><img src={portraitSrc} alt="Prince Jacob M wearing a black suit"/></div>
               <div className="portrait-badge badge-left"><Fingerprint size={14}/> IDENTITY VERIFIED<strong>PRINCE JACOB M</strong></div>
               <div className="portrait-badge badge-right"><Radar size={14}/> CURRENT DIRECTIVE<strong>BUILD / BREAK / SECURE</strong></div>
               <div className="portrait-side-label">OFFENSIVE MINDSET · DEFENSIVE ENGINEERING</div>
