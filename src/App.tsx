@@ -276,7 +276,7 @@ function App() {
   }
 
   return <div ref={rootRef} className="app-shell" onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={()=>{touchStart.current=null}}>
-    <div className="ambient ambient-green"/><div className="ambient ambient-purple"/><div className="noise-layer"/>
+    <div className="signal-backdrop" aria-hidden="true"/><div className="ambient ambient-green"/><div className="ambient ambient-purple"/><div className="noise-layer"/>
     <div className="scroll-progress" style={{transform:`scaleX(${scrollProgress})`}}/>
     <Header onNavigate={navigate}/>
     <main>
