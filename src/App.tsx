@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger)
 import {
   ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, ShieldCheck,
   Crosshair, Activity, Terminal, Cpu, Network, ScanEye, ChevronDown, Sparkles,
-  ExternalLink, Code2, Radar, LockKeyhole, Fingerprint, Zap, BookOpen, BriefcaseBusiness
+  ExternalLink, Code2, Radar, LockKeyhole, Fingerprint, Zap, BookOpen, BriefcaseBusiness, ChevronLeft, ChevronRight
 } from 'lucide-react'
 
 type Project = { title: string; type: string; description: string; stack: string[]; outcome: string }
@@ -191,12 +191,14 @@ function App() {
   const [scrollProgress,setScrollProgress] = useState(0)
   const [terminalOpen,setTerminalOpen] = useState(false)
   const [mobileHint,setMobileHint] = useState(true)
+  const [activeIndex,setActiveIndex] = useState(0)
   const rootRef = useRef<HTMLDivElement>(null)
   const touchStart = useRef<{x:number;y:number;time:number}|null>(null)
   const sectionIds = useMemo(()=>['home','about','capabilities','realms','work','journey','contact'],[])
 
   const navigate = (id: string) => {
     document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})
+    setActiveIndex(Math.max(0,sectionIds.indexOf(id)))
     setMenuSignal(`NAVIGATION / ${id.toUpperCase()}`)
   }
 
@@ -354,6 +356,7 @@ function App() {
       <section className="contact-section section-pad" id="contact"><div className="page-width"><div className="contact-panel"><SectionLabel n="06">OPEN CHANNEL / CONTACT</SectionLabel><h2>Let's make systems<br/><em>harder to break.</em></h2><p>Open to opportunities in penetration testing, VAPT, security engineering, DevSecOps and security automation. If you're building something meaningful, let's talk.</p><div className="contact-actions"><a className="button button-primary" href={`mailto:${EMAIL}`}>START A CONVERSATION <Mail size={15}/></a><a className="button" href={LINKEDIN} target="_blank" rel="noreferrer">LINKEDIN <Linkedin size={15}/></a><a className="button" href={GITHUB} target="_blank" rel="noreferrer">GITHUB <Github size={15}/></a></div><div className="contact-details"><span><Mail size={14}/>{EMAIL}</span><span><BriefcaseBusiness size={14}/>CHENNAI, INDIA · OPEN TO RELOCATION</span></div></div><footer><span>© {new Date().getFullYear()} PRINCE JACOB M · BUILT WITH INTENTION.</span><span>SECURE BY DESIGN ✳</span><a href="#home" onClick={e=>{e.preventDefault();navigate('home')}}>BACK TO TOP ↑</a></footer></div></section>
     </main>
 
+    <nav className="gesture-nav" aria-label="Section navigation"><button aria-label="Previous section" onClick={()=>navigate(sectionIds[Math.max(0,activeIndex-1)])} disabled={activeIndex===0}><ChevronLeft/></button><span>{String(activeIndex+1).padStart(2,"0")} / 07 · SWIPE OR TAP</span><button aria-label="Next section" onClick={()=>navigate(sectionIds[Math.min(sectionIds.length-1,activeIndex+1)])} disabled={activeIndex===sectionIds.length-1}><ChevronRight/></button></nav>
     <div className="system-hud"><span className="live-dot"/><span>{menuSignal}</span><span className="hud-divider"/> <span>TOUCH / SWIPE ENABLED</span></div>
     <button className="terminal-trigger" onClick={()=>setTerminalOpen(!terminalOpen)} aria-label="Open interaction console"><Terminal size={18}/></button>
     <AnimatePresence>{terminalOpen&&<motion.div className="terminal-panel" initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} exit={{opacity:0,y:20}}><button onClick={()=>setTerminalOpen(false)}><X size={14}/></button><b>PRINCE@SECURITY-REALM:~$ help</b><p>SWIPE LEFT / RIGHT — NAVIGATE SCENES</p><p>TAP PHOENIX / DRAGON — OPEN PROJECT DOSSIER</p><p>TAP PROJECT CARD — INSPECT WORK</p><p>ARROW UP / DOWN — MOVE BETWEEN SECTIONS</p><p>ESC — CLOSE ACTIVE PANEL</p></motion.div>}</AnimatePresence>
