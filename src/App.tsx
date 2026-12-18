@@ -252,30 +252,30 @@ function App() {
     return ()=>window.removeEventListener('keydown',onKey)
   },[sectionIds,dossier,project])
 
-  const onTouchStart=(e:React.TouchEvent)=>{
+  const onPointerDown=(e:React.PointerEvent)=>{
+    if(e.pointerType!=='touch')return
     const target=e.target as HTMLElement
-    if(target.closest('a,button,input,textarea,select,[role="button"],.modal-backdrop')) { touchStart.current=null; return }
-    const t=e.touches[0]
-    touchStart.current={x:t.clientX,y:t.clientY,time:Date.now()}
+    if(target.closest('a,button,input,textarea,select,[role="button"],.modal-backdrop')){touchStart.current=null;return}
+    touchStart.current={x:e.clientX,y:e.clientY,time:Date.now()}
   }
-  const onTouchEnd=(e:React.TouchEvent)=>{
+  const onPointerUp=(e:React.PointerEvent)=>{
     const start=touchStart.current
     touchStart.current=null
-    if(!start)return
-    const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y,duration=Date.now()-start.time
-    if(Math.abs(dx)<85 || Math.abs(dx)<Math.abs(dy)*1.5 || duration>850)return
+    if(!start||e.pointerType!=='touch')return
+    const dx=e.clientX-start.x,dy=e.clientY-start.y,duration=Date.now()-start.time
+    if(Math.abs(dx)<64||Math.abs(dx)<Math.abs(dy)*1.25||duration>1200)return
     const active=sectionIds.reduce((best,id,i)=>{
       const rect=document.getElementById(id)?.getBoundingClientRect()
-      const distance=rect ? Math.abs(rect.top + rect.height/2 - window.innerHeight/2) : Infinity
+      const distance=rect?Math.abs(rect.top+rect.height/2-window.innerHeight/2):Infinity
       const bestRect=document.getElementById(sectionIds[best])?.getBoundingClientRect()
-      const bestDistance=bestRect ? Math.abs(bestRect.top + bestRect.height/2 - window.innerHeight/2) : Infinity
+      const bestDistance=bestRect?Math.abs(bestRect.top+bestRect.height/2-window.innerHeight/2):Infinity
       return distance<bestDistance?i:best
     },0)
     const next=Math.max(0,Math.min(sectionIds.length-1,active+(dx<0?1:-1)))
-    if(next!==active){navigate(sectionIds[next]);setMenuSignal(`GESTURE RECOGNIZED / ${dx<0?'NEXT':'PREVIOUS'} SCENE`);if(navigator.vibrate)navigator.vibrate(12)}
+    if(next!==active){navigate(sectionIds[next]);setMenuSignal(`SWIPE / ${dx<0?'NEXT':'PREVIOUS'} SECTION`)}
   }
 
-  return <div ref={rootRef} className="app-shell" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+  return <div ref={rootRef} className="app-shell" onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={()=>{touchStart.current=null}}>
     <div className="ambient ambient-green"/><div className="ambient ambient-purple"/><div className="noise-layer"/>
     <div className="scroll-progress" style={{transform:`scaleX(${scrollProgress})`}}/>
     <Header onNavigate={navigate}/>
