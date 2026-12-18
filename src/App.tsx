@@ -18,7 +18,7 @@ type Dossier = 'threxia' | 'shinzo' | null
 const GITHUB = 'https://github.com/PrinceJacob0812'
 const LINKEDIN = 'https://www.linkedin.com/in/prince-jacob-m'
 const EMAIL = 'princejacob454@gmail.com'
-const asset = (name: string) => new URL(`./assets/${name}`, document.baseURI).pathname
+const asset = (name: string) => `/Personal-Cybersecurity-Portfolio-Prince-Jacob-M/assets/${name}`
 const portraitSrc = asset('prince-jacob.webp')
 
 const projects: Project[] = [
