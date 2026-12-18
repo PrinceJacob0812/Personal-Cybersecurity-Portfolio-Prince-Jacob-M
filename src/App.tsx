@@ -18,7 +18,8 @@ type Dossier = 'threxia' | 'shinzo' | null
 const GITHUB = 'https://github.com/PrinceJacob0812'
 const LINKEDIN = 'https://www.linkedin.com/in/prince-jacob-m'
 const EMAIL = 'princejacob454@gmail.com'
-const portraitSrc = `${import.meta.env.BASE_URL}assets/prince-jacob.webp`
+const asset = (name: string) => new URL(`./assets/${name}`, document.baseURI).pathname
+const portraitSrc = asset('prince-jacob.webp')
 
 const projects: Project[] = [
   {
@@ -323,11 +324,11 @@ function App() {
         <div className="page-width"><div className="realms-intro"><SectionLabel n="03">TWO MINDS. TWO MISSIONS.</SectionLabel><h2 className="display-heading">Choose your <em>side of the signal.</em></h2><p>Two independent project identities. One is built to protect. The other is designed to test resilience. Both are personal initiatives in development.</p></div>
           <div className="realms-grid">
             <motion.article className="realm-card threxia-card" whileHover={{y:-9}} onClick={()=>setDossier('threxia')} onKeyDown={e=>e.key==='Enter'&&setDossier('threxia')} tabIndex={0} role="button" aria-label="Open THREXIA dossier">
-              <div className="realm-top"><span>DEFENSIVE INTELLIGENCE / 001</span><span className="status-pill">IN DEVELOPMENT</span></div><div className="realm-art"><div className="art-orbit"/><img src="/assets/threxia-phoenix.webp" alt="THREXIA phoenix guardian"/></div>
+              <div className="realm-top"><span>DEFENSIVE INTELLIGENCE / 001</span><span className="status-pill">IN DEVELOPMENT</span></div><div className="realm-art"><div className="art-orbit"/><img src={asset("threxia-phoenix.webp")} alt="THREXIA phoenix guardian"/></div>
               <div className="realm-bottom"><span className="realm-code">THREXIA // PHOENIX PROTOCOL</span><h3>THREXIA</h3><p>AI-powered defensive security concept for telemetry, detection engineering, AI-assisted investigation and governed response.</p><div className="realm-stack">PYTHON · FASTAPI · KAFKA · SIGMA · MITRE ATT&CK · LANGGRAPH</div><div className="realm-cta">OPEN DEFENSIVE DOSSIER <ArrowUpRight/></div></div>
             </motion.article>
             <motion.article className="realm-card shinzo-card" whileHover={{y:-9}} onClick={()=>setDossier('shinzo')} onKeyDown={e=>e.key==='Enter'&&setDossier('shinzo')} tabIndex={0} role="button" aria-label="Open SHINZO dossier">
-              <div className="realm-top"><span>OFFENSIVE INTELLIGENCE / 002</span><span className="status-pill">IN DEVELOPMENT</span></div><div className="realm-art"><div className="art-orbit"/><img src="/assets/shinzo-dragon.webp" alt="SHINZO purple dragon"/></div>
+              <div className="realm-top"><span>OFFENSIVE INTELLIGENCE / 002</span><span className="status-pill">IN DEVELOPMENT</span></div><div className="realm-art"><div className="art-orbit"/><img src={asset("shinzo-dragon.webp")} alt="SHINZO purple dragon"/></div>
               <div className="realm-bottom"><span className="realm-code">SHINZO // DRAGON PROTOCOL</span><h3>SHINZO</h3><p>AI-assisted offensive security concept for authorized reconnaissance, tool orchestration, vulnerability analysis and reporting.</p><div className="realm-stack">PYTHON · LINUX · NMAP · BURP SUITE · RECON · AI REPORTING</div><div className="realm-cta">OPEN OFFENSIVE DOSSIER <ArrowUpRight/></div></div>
             </motion.article>
           </div>
