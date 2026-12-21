@@ -3,7 +3,7 @@ export default function SerpentScene() {
   return <svg className="shinzo-illustration dragon-illustration" viewBox="0 0 440 350" role="img" aria-label="Original violet cyber dragon with swept horns and a coiled armored body">
     <defs>
       <linearGradient id="sd-armor" x1="0" y1="0" x2=".8" y2="1">
-        <stop stopColor="#cda2ff"/><stop offset=".15" stopColor="#6733a0"/><stop offset=".34" stopColor="#29183e"/><stop offset=".58" stopColor="#100c20"/><stop offset=".8" stopColor="#46216b"/><stop offset="1" stopColor="#a34ee9"/>
+        <stop stopColor="#cda2ff"/><stop offset=".15" stopColor="#6733a0"/><stop offset=".34" stopColor="#45235f"/><stop offset=".58" stopColor="#100c20"/><stop offset=".8" stopColor="#46216b"/><stop offset="1" stopColor="#a34ee9"/>
       </linearGradient>
       <linearGradient id="sd-edge" x1="0" y1="0" x2="1" y2="1">
         <stop stopColor="#f1d6ff"/><stop offset=".3" stopColor="#a864ff"/><stop offset=".64" stopColor="#522094"/><stop offset="1" stopColor="#d55cff"/>
@@ -15,7 +15,7 @@ export default function SerpentScene() {
         <stop stopColor="#6f26bd" stopOpacity=".35"/><stop offset=".65" stopColor="#562294" stopOpacity=".19"/><stop offset="1" stopColor="#241039" stopOpacity="0"/>
       </radialGradient>
       <pattern id="sd-scales" width="22" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)">
-        <path d="M-11 0 L0 8 11 0 22 8 33 0 M0 8 L11 15 22 8" fill="none" stroke="#aa71e3" strokeOpacity=".44" strokeWidth="1.2"/>
+        <path d="M-11 0 L0 8 11 0 22 8 33 0 M0 8 L11 15 22 8" fill="none" stroke="#aa71e3" strokeOpacity=".62" strokeWidth="1.4"/>
         <path d="M2 3 L7 6 M13 10 L18 13" stroke="#e0b7ff" strokeOpacity=".22" strokeWidth="1"/>
       </pattern>
       <clipPath id="sd-body-clip"><path d={body}/></clipPath>
@@ -58,6 +58,7 @@ export default function SerpentScene() {
           <path d="M146 256 L154 242 174 251 180 265 163 263 Z"/>
         </g>
       </g>
+      <g transform="translate(242 96) scale(1.34) translate(-242 -96)">
       <path d="M240 75 C226 55 206 45 186 39 C208 57 211 72 219 84 L242 96 Z" fill="url(#sd-edge)" stroke="#25103c" strokeWidth="3"/>
       <path d="M251 77 C245 53 231 35 217 22 C225 44 226 61 230 76 L248 93 Z" fill="url(#sd-plate)" stroke="#b671ff" strokeWidth="2"/>
       <path d="M265 80 Q268 56 257 40 Q256 61 246 76 Z" fill="url(#sd-edge)" stroke="#54237f" strokeWidth="2"/>
@@ -76,6 +77,7 @@ export default function SerpentScene() {
       <path d="M286 117 L283 128 293 119 M305 121 L301 130 309 123 M273 135 L277 128 279 133" fill="#ead1ff" stroke="#a76ce0" strokeWidth="1"/>
       <path d="M260 149 Q273 134 291 133" fill="none" stroke="#c080ff" strokeWidth="2"/>
       <path d="M215 103 L232 108 241 118 M222 112 L238 117 M294 100 L303 105" fill="none" stroke="#bb75f3" strokeWidth="1.5"/>
+      </g>
     </g>
     <g className="sd-spark" fill="#d69aff">
       <path d="M87 83 l2 -7 2 7 7 2 -7 2 -2 7 -2 -7 -7 -2 Z M370 147 l1.5 -5 1.5 5 5 1.5 -5 1.5 -1.5 5 -1.5 -5 -5 -1.5 Z"/>
