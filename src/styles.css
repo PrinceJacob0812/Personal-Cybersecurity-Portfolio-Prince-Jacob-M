@@ -104,3 +104,43 @@
 @media (max-width: 680px) {
   .shinzo-card .realm-art { inset: 62px 5px 190px; }
 }
+
+
+.shinzo-illustration {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 390px;
+  overflow: visible;
+}
+.sz-creature {
+  transform-origin: 50% 78%;
+  animation: sz-breathe 4.8s ease-in-out infinite;
+}
+.sz-halo { transform-origin: 49.5% 55%; animation: sz-halo-turn 28s linear infinite; }
+.sz-electric { animation: sz-flicker 3.4s ease-in-out infinite; }
+.sz-tongue { transform-origin: 70% 29%; animation: sz-tongue-flick 3.4s ease-in-out infinite; }
+.sz-sparks { animation: sz-sparkle 2.6s ease-in-out infinite alternate; }
+@keyframes sz-breathe {
+  0%, 100% { transform: rotate(-1deg) translateY(0); }
+  50% { transform: rotate(1deg) translateY(-3px); }
+}
+@keyframes sz-halo-turn { to { transform: rotate(360deg); } }
+@keyframes sz-flicker {
+  0%, 100% { opacity: .72; }
+  42% { opacity: .95; }
+  46% { opacity: .4; }
+  49% { opacity: 1; }
+  53% { opacity: .76; }
+}
+@keyframes sz-tongue-flick {
+  0%, 65%, 100% { transform: scaleX(1); }
+  72%, 82% { transform: scaleX(.55); }
+  77%, 88% { transform: scaleX(1.12); }
+}
+@keyframes sz-sparkle { from { opacity: .38; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .sz-creature, .sz-halo, .sz-electric, .sz-tongue, .sz-sparks { animation: none !important; }
+}
