@@ -51,15 +51,26 @@ function build(time: number): Face[] {
       push(f,p,n,1,.8)
     }
   }
-  // Cobra hood, curved in depth with a scalloped edge.
+  // A flared cobra hood with a raised, curved front and fluted ribs.
   function hood(u: number,v: number,back: number): V {
-    const width=.13+.43*Math.sin(Math.PI*v)**.72
-    return [-.04+(u*2-1)*width-.14*(1-v), .08+.92*v, .035+back*(.035+.10*Math.sin(Math.PI*u)*Math.sin(Math.PI*v))]
+    const width=.025+.50*Math.sin(Math.PI*v)**.8
+    const x=-.34+.39*v+(u*2-1)*width
+    const z=.02+back*(.035+.24*Math.sin(Math.PI*u)*Math.sin(Math.PI*v))
+    return [x,.035+1.02*v,z]
   }
-  for(const back of [-1,1]) for(let i=0;i<16;i++) for(let j=0;j<20;j++) {
-    const u=j/20, v=i/16, u1=(j+1)/20,v1=(i+1)/16
-    const pts=[hood(u,v,back),hood(u1,v,back),hood(u1,v1,back),hood(u,v1,back)]
-    push(f,pts,[0,.10,back],(j%5===0?2:0),.7)
+  for(const back of [-1,1]) for(let i=0;i<24;i++) for(let j=0;j<28;j++) {
+    const u=j/28,v=i/24,u1=(j+1)/28,v1=(i+1)/24
+    push(f,[hood(u,v,back),hood(u1,v,back),hood(u1,v1,back),hood(u,v1,back)],
+      [(u-.5)*.65,(v-.5)*.25,back],0,1.1)
+  }
+  // Violet ridges follow the hood's curvature and converge at its base.
+  for(let rib=0;rib<=10;rib++) for(let k=0;k<22;k++) {
+    const v=.06+k/22*.88,v1=.06+(k+1)/22*.88
+    const lane=(rib/10-.5)*1.86
+    const u=.5+lane*(.22+.28*v),u1=.5+lane*(.22+.28*v1)
+    const p=(x: number,y: number): V => {const q=hood(x,y,1);return [q[0],q[1],q[2]+.009]}
+    const w=rib===0||rib===10 ? .014 : .007
+    push(f,[p(u-w,v),p(u+w,v),p(u1+w,v1),p(u1-w,v1)],[lane*.25,.1,1],5,1)
   }
   // Sculpted tapered head, with a broad brow and narrow snout.
   function head(u: number,a: number): V {
@@ -78,6 +89,13 @@ function build(time: number): Face[] {
     push(f,[[.53,1.05,z],[.62,1.105,z+s*.012],[.75,1.045,z-s*.035],[.63,1.008,z+s*.014]],[.25,.35,s],3,1)
     push(f,[[.625,1.095,z+s*.019],[.65,1.05,z+s*.021],[.632,1.018,z+s*.019],[.619,1.05,z+s*.021]],[.2,0,s],4,1)
   }
+  // A dark mouth seam and a slender forked tongue complete the silhouette.
+  for(const s of [-1,1]) {
+    const z=.12+s*.22
+    push(f,[[.60,.952,z],[.75,.925,.12+s*.16],[.89,.929,.12+s*.045],[.75,.94,.12+s*.17]],[.1,.1,s],4,1)
+  }
+  push(f,[[.87,.93,.105],[1.03,.91,.105],[1.11,.925,.072],[1.03,.924,.125],[.87,.944,.13]],[0,1,0],5,1)
+  push(f,[[1.01,.921,.11],[1.09,.91,.16],[1.05,.923,.12]],[0,1,0],5,1)
   return f
 }
 
@@ -130,10 +148,11 @@ export default function SerpentScene() {
         let r=12+32*diffuse+65*edge+105*spec
         let g=8+16*diffuse+25*edge+69*spec
         let b=22+53*diffuse+132*edge+175*spec
-        if(f.color===1) {r+=10;g+=4;b+=17}
+        if(f.color===1) {r+=17;g+=8;b+=26}
         if(f.color===2) {r+=23;g+=8;b+=37}
         if(f.color===3) {r=195;g=106;b=255}
         if(f.color===4) {r=20;g=5;b=32}
+        if(f.color===5) {r+=55;g+=23;b+=94}
         ctx.beginPath()
         f.points.forEach((p,i)=>{const q=project(p);if(i===0)ctx.moveTo(q[0],q[1]);else ctx.lineTo(q[0],q[1])})
         ctx.closePath()
