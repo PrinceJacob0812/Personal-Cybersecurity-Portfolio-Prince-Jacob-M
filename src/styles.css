@@ -38,3 +38,12 @@
 @keyframes lightning-flow{to{stroke-dashoffset:-46}}
 @keyframes katana-glow{to{filter:drop-shadow(0 0 16px rgba(213,158,255,1))}}
 @media(prefers-reduced-motion:reduce){.signal-backdrop:before,.signal-backdrop:after,.lightning-bolts,.shinzo-art .katana-blade{animation:none!important}}
+
+.anime-katana{width:96%;height:100%;max-height:410px;overflow:visible}
+.anime-katana .anime-sword{filter:drop-shadow(0 0 7px rgba(194,129,255,.8)) drop-shadow(0 0 17px rgba(132,57,255,.45))}
+.anime-lightning{filter:drop-shadow(0 0 5px #9b45ff);animation:anime-electric 1.8s ease-in-out infinite}
+.anime-slash{animation:anime-trail 3s ease-in-out infinite}
+.anime-sparks{filter:drop-shadow(0 0 5px #c481ff);animation:anime-electric 2.4s ease-in-out infinite}
+@keyframes anime-electric{0%,100%{opacity:.78}38%{opacity:1}43%{opacity:.5}47%{opacity:1}70%{opacity:.9}}
+@keyframes anime-trail{0%,100%{opacity:.6}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.anime-lightning,.anime-slash,.anime-sparks{animation:none!important}}
