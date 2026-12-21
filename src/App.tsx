@@ -1,11 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
-import { Float, Icosahedron, MeshDistortMaterial, Stars } from '@react-three/drei'
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-gsap.registerPlugin(ScrollTrigger)
 import {
   ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, ShieldCheck,
   Crosshair, Activity, Terminal, Cpu, Network, ScanEye, ChevronDown, Sparkles,
@@ -82,41 +77,22 @@ const skillGroups = [
   { icon: Cpu, title: 'Platforms & engineering', desc: 'Work across Linux environments, containers, version control and data stores.', tags: ['Kali Linux', 'Linux', 'Docker', 'Docker Compose', 'Git', 'GitHub', 'React', 'MySQL', 'MongoDB'] },
 ]
 
-function OrbitalCore() {
-  const mesh = useRef<any>(null)
-  useFrame((state, delta) => {
-    if (mesh.current) {
-      mesh.current.rotation.x += delta * 0.14
-      mesh.current.rotation.y += delta * 0.22
-      mesh.current.position.y = Math.sin(state.clock.elapsedTime * 0.7) * 0.13
-    }
-  })
-  return <Float speed={1.25} rotationIntensity={0.25} floatIntensity={0.35}>
-    <group ref={mesh}>
-      <Icosahedron args={[1.18, 2]}>
-        <MeshDistortMaterial color="#73ffab" emissive="#0d6936" emissiveIntensity={0.7} roughness={0.22} metalness={0.72} distort={0.28} speed={1.7} />
-      </Icosahedron>
-      <mesh rotation={[Math.PI / 2.7, 0.3, 0.2]}>
-        <torusGeometry args={[1.7, 0.008, 8, 180]} />
-        <meshBasicMaterial color="#73ffab" transparent opacity={0.72} />
-      </mesh>
-      <mesh rotation={[0.4, Math.PI / 2.2, 0.7]}>
-        <torusGeometry args={[2.05, 0.006, 8, 180]} />
-        <meshBasicMaterial color="#b77cff" transparent opacity={0.5} />
-      </mesh>
-    </group>
-  </Float>
-}
-
 function HeroScene() {
   return <div className="hero-canvas" aria-hidden="true">
-    <Canvas camera={{ position: [0, 0, 5.5], fov: 43 }} dpr={[1, 1.5]}>
-      <ambientLight intensity={0.6} />
-      <pointLight position={[3, 2, 4]} intensity={2.1} color="#7bffb0" />
-      <pointLight position={[-3, -2, -1]} intensity={1.5} color="#a75cff" />
-      <Stars radius={80} depth={35} count={1200} factor={2.2} saturation={0} fade speed={0.3} />
-      <OrbitalCore />
-    </Canvas>
+    <svg className="orbital-scene" viewBox="0 0 500 500" fill="none">
+      <defs>
+        <radialGradient id="core-light"><stop stopColor="#a8ffcb" stopOpacity=".48"/><stop offset=".42" stopColor="#21b96a" stopOpacity=".22"/><stop offset="1" stopColor="#21b96a" stopOpacity="0"/></radialGradient>
+        <linearGradient id="orbit-light" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#72ffa7"/><stop offset="1" stopColor="#b77cff"/></linearGradient>
+      </defs>
+      <circle cx="250" cy="250" r="205" fill="url(#core-light)"/>
+      <g className="scene-stars">{Array.from({length:38},(_,i)=><circle key={i} cx={(i*137+23)%500} cy={(i*83+41)%500} r={i%3===0?1.5:.8} fill="#b8ffd1" opacity={.25+(i%5)*.12}/>)}</g>
+      <g className="scene-orbits" stroke="url(#orbit-light)" strokeWidth="1">
+        <ellipse cx="250" cy="250" rx="190" ry="70" transform="rotate(-28 250 250)" opacity=".65"/>
+        <ellipse cx="250" cy="250" rx="165" ry="90" transform="rotate(52 250 250)" opacity=".45"/>
+        <circle cx="250" cy="250" r="105" strokeDasharray="3 7" opacity=".6"/>
+        <path d="M250 155 328 205 328 295 250 345 172 295 172 205Z M250 155 250 245 328 295 M172 205 250 245 328 205 M250 245 172 295 M250 245 250 345" opacity=".75"/>
+      </g>
+    </svg>
   </div>
 }
 
@@ -201,21 +177,6 @@ function App() {
     setActiveIndex(Math.max(0,sectionIds.indexOf(id)))
     setMenuSignal(`NAVIGATION / ${id.toUpperCase()}`)
   }
-
-  useEffect(()=>{
-    const ctx = gsap.context(()=>{
-      gsap.utils.toArray<HTMLElement>('.gsap-reveal').forEach(el=>{
-        gsap.fromTo(el,{y:36,opacity:0},{y:0,opacity:1,duration:.85,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',toggleActions:'play none none reverse'}})
-      })
-    },rootRef)
-    return ()=>ctx.revert()
-  },[])
-
-  useEffect(()=>{
-    ScrollTrigger.refresh()
-    const timer = window.setTimeout(() => ScrollTrigger.refresh(), 350)
-    return () => window.clearTimeout(timer)
-  },[])
 
   useEffect(()=>{
     const onScroll=()=>{
