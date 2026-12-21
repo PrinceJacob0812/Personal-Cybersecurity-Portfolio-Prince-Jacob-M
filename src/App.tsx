@@ -97,7 +97,7 @@ function HeroScene() {
 }
 
 function ShinzoArtwork() {
-  return <svg className="shinzo-art anime-katana" viewBox="0 0 540 390" role="img" aria-label="Slim anime katana with animated violet lightning">
+  return <svg className="shinzo-art anime-katana" viewBox="-45 0 585 400" role="img" aria-label="Anime sword artwork with animated violet lightning and a hanging SHINZO tag">
     <defs>
       <linearGradient id="slim-steel" x1="0" y1="0" x2="0" y2="1">
         <stop stopColor="#fff"/><stop offset=".22" stopColor="#e8dcff"/><stop offset=".43" stopColor="#a590e8"/>
@@ -137,6 +137,7 @@ function ShinzoArtwork() {
         </g>
       </g>
       <g className="slim-sword">
+        <path d="M119 202 Q304 200 453 177 Q498 168 532 151 Q494 176 454 181 Q303 204 119 205Z" fill="#593785" opacity=".85"/>
         <path d="M119 189 Q316 187 532 151 Q500 169 453 176 Q304 199 119 201Z" fill="#372059" stroke="#180c2d" strokeWidth="5" strokeLinejoin="round"/>
         <path d="M119 189 Q316 187 532 151 Q500 169 453 176 Q304 199 119 201Z" fill="url(#slim-steel)" stroke="#dec6ff" strokeWidth="1.4"/>
         <path d="M122 198 Q308 196 527 153" fill="none" stroke="#fff1ff" strokeWidth="1.8"/>
@@ -145,9 +146,23 @@ function ShinzoArtwork() {
         <path d="M112 185 123 186 125 204 113 204Z" fill="url(#slim-hilt)" stroke="#efd8ff" strokeWidth="1.5"/>
         <ellipse cx="108" cy="195" rx="8" ry="26" fill="#29153f" stroke="#d19aff" strokeWidth="2.5"/>
         <ellipse cx="107" cy="195" rx="4" ry="19" fill="none" stroke="#a366ed" strokeWidth="1.5"/>
+        <g transform="translate(108 0) scale(1.35 1) translate(-108 0)">
         <path d="M19 186 Q56 183 99 186 L99 204 Q55 207 20 204 Q14 196 19 186Z" fill="#21132f" stroke="#ab80de" strokeWidth="2"/>
         {[25,38,51,64,77,90].map(x=><g key={x}><path d={`M${x} 186 l10 9 -10 10 -7 -10Z`} fill="#8151bd" stroke="#1d102d" strokeWidth="1.5"/><path d={`M${x-3} 195 l4 -4 4 4 -4 4Z`} fill="#d3a5ff"/></g>)}
         <path d="M15 186 21 186 23 204 17 204 Q12 195 15 186Z" fill="url(#slim-hilt)" stroke="#e1b6ff"/>
+        </g>
+      </g>
+      <g className="shinzo-tag">
+        <path d="M-15 196 Q-29 213 -14 232" fill="none" stroke="#c797ff" strokeWidth="1.5"/>
+        <g transform="translate(-30 229) rotate(-9)">
+          <path d="M2 3 8 0 H55 L59 5 V24 L54 28 H5 L0 23Z" fill="#120c24" stroke="#ab70ff" strokeWidth="1.5"/>
+          <circle cx="8" cy="6" r="2" fill="#e8c7ff"/>
+          <text x="30" y="18" textAnchor="middle" fill="#ead6ff" fontSize="8" fontFamily="monospace" letterSpacing="1.2">SHINZO</text>
+        </g>
+      </g>
+      <g className="lightning-travel" fill="none" stroke="#f5dfff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M105 187 139 160 151 172 179 147 194 165 224 142 235 157 265 132 283 153 314 129 326 143 356 118 377 133 407 111 421 124 453 99 466 114 512 91"/>
+        <path d="M111 211 143 227 160 211 192 235 211 214 243 230 261 207 289 224 314 202 341 216 360 196 390 206 412 184 437 194 462 176 483 183 520 161"/>
       </g>
       <g className="slim-sparks" fill="#f8e9ff">
         {[145,214,302,389,475].map((x,i)=><path key={x} d={`M${x} ${177-i*4} l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2Z`}/>)}
