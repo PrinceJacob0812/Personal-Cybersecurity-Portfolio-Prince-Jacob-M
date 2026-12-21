@@ -56,3 +56,14 @@
 @keyframes slim-electric{0%,100%{opacity:.7}25%{opacity:1}29%{opacity:.52}34%{opacity:1}67%{opacity:.87}72%{opacity:.62}76%{opacity:1}}
 @keyframes slim-trail{0%,100%{opacity:.55}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.slim-lightning,.slim-sweep,.slim-sparks{animation:none!important}}
+
+/* Animated SHINZO illustration */
+.anime-katana{overflow:visible;transform-origin:center;animation:shinzo-depth 5s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(155,82,255,.38))}
+.lightning-travel{stroke-dasharray:26 190;animation:lightning-travel 1.25s linear infinite;filter:drop-shadow(0 0 5px #c77cff) drop-shadow(0 0 9px #8644ff)}
+.slim-lightning .lightning-halo{animation:lightning-flicker 2.3s linear infinite;filter:blur(3px)}
+.shinzo-tag{transform-origin:-15px 196px;animation:tag-sway 3.6s ease-in-out infinite}
+@keyframes shinzo-depth{0%,100%{transform:perspective(700px) rotateY(-5deg) rotateX(3deg) translateY(0)}50%{transform:perspective(700px) rotateY(6deg) rotateX(-3deg) translateY(-5px)}}
+@keyframes lightning-travel{to{stroke-dashoffset:-432}}
+@keyframes lightning-flicker{0%,12%,19%,48%,55%,80%,100%{opacity:.85}13%,18%,50%,53%,81%{opacity:.32}}
+@keyframes tag-sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.anime-katana,.lightning-travel,.slim-lightning .lightning-halo,.shinzo-tag{animation:none!important}.lightning-travel{display:none}}
