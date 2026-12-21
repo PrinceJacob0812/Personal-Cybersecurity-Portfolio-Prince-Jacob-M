@@ -97,78 +97,12 @@ function HeroScene() {
 }
 
 function ShinzoArtwork() {
-  return <svg className="shinzo-art anime-katana" viewBox="-45 0 585 400" role="img" aria-label="Anime sword artwork with animated violet lightning and a hanging SHINZO tag">
-    <defs>
-      <linearGradient id="slim-steel" x1="0" y1="0" x2="0" y2="1">
-        <stop stopColor="#fff"/><stop offset=".22" stopColor="#e8dcff"/><stop offset=".43" stopColor="#a590e8"/>
-        <stop offset=".52" stopColor="#594191"/><stop offset=".61" stopColor="#f3dfff"/><stop offset="1" stopColor="#8e6bc9"/>
-      </linearGradient>
-      <linearGradient id="slim-hilt" x1="0" y1="0" x2="1" y2="1">
-        <stop stopColor="#e7c0ff"/><stop offset=".35" stopColor="#7d46bb"/><stop offset=".6" stopColor="#27133d"/><stop offset="1" stopColor="#b679ed"/>
-      </linearGradient>
-      <radialGradient id="slim-aura"><stop stopColor="#bb6aff" stopOpacity=".32"/><stop offset=".55" stopColor="#7532eb" stopOpacity=".16"/><stop offset="1" stopColor="#7334ff" stopOpacity="0"/></radialGradient>
-      <linearGradient id="slim-sweep" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#7c2fff" stopOpacity="0"/><stop offset=".5" stopColor="#b570ff" stopOpacity=".6"/><stop offset=".85" stopColor="#f1caff"/><stop offset="1" stopColor="#be80ff" stopOpacity="0"/></linearGradient>
-    </defs>
-    <ellipse cx="285" cy="185" rx="240" ry="152" fill="url(#slim-aura)"/>
-    <g fill="none" stroke="#a86bff" opacity=".3">
-      <circle cx="279" cy="190" r="114"/><circle cx="279" cy="190" r="123" strokeDasharray="2 7"/>
-      <path d="M36 306 Q246 358 508 50 M52 325 Q264 362 523 62" strokeWidth="1.4"/>
-    </g>
-    <g className="slim-sweep" fill="none" stroke="url(#slim-sweep)" strokeLinecap="round">
-      <path d="M18 312 Q248 368 523 37" strokeWidth="4"/>
-      <path d="M38 332 Q258 368 529 62" strokeWidth="1.4"/>
-      <path d="M7 287 Q204 331 492 56" strokeWidth="2"/>
-    </g>
-    <g transform="rotate(-32 270 195)">
-      <g className="slim-lightning" fill="none" strokeLinejoin="miter" strokeLinecap="round">
-        <g className="lightning-halo" stroke="#8c37ff" strokeWidth="8">
-          <path d="M104 187 139 160 151 172 179 147 194 165 224 142 235 157 265 132 283 153 314 129 326 143 356 118 377 133 407 111 421 124 453 99 466 114 512 91"/>
-          <path d="M111 211 143 227 160 211 192 235 211 214 243 230 261 207 289 224 314 202 341 216 360 196 390 206 412 184 437 194 462 176 483 183 520 161"/>
-          <path d="M194 165 180 132 193 126 181 107 M326 143 341 109 331 101 347 82 M412 184 426 215 444 207 459 222"/>
-        </g>
-        <g stroke="#c68aff" strokeWidth="3">
-          <path d="M104 187 139 160 151 172 179 147 194 165 224 142 235 157 265 132 283 153 314 129 326 143 356 118 377 133 407 111 421 124 453 99 466 114 512 91"/>
-          <path d="M111 211 143 227 160 211 192 235 211 214 243 230 261 207 289 224 314 202 341 216 360 196 390 206 412 184 437 194 462 176 483 183 520 161"/>
-          <path d="M194 165 180 132 193 126 181 107 M326 143 341 109 331 101 347 82 M412 184 426 215 444 207 459 222"/>
-        </g>
-        <g stroke="#f6e4ff" strokeWidth="1.1" opacity=".95">
-          <path d="M104 187 139 160 151 172 179 147 194 165 224 142 235 157 265 132 283 153 314 129 326 143 356 118 377 133 407 111 421 124 453 99 466 114 512 91"/>
-          <path d="M111 211 143 227 160 211 192 235 211 214 243 230 261 207 289 224 314 202 341 216 360 196 390 206 412 184 437 194 462 176 483 183 520 161"/>
-        </g>
-      </g>
-      <g className="slim-sword">
-        <path d="M119 202 Q304 200 453 177 Q498 168 532 151 Q494 176 454 181 Q303 204 119 205Z" fill="#593785" opacity=".85"/>
-        <path d="M119 189 Q316 187 532 151 Q500 169 453 176 Q304 199 119 201Z" fill="#372059" stroke="#180c2d" strokeWidth="5" strokeLinejoin="round"/>
-        <path d="M119 189 Q316 187 532 151 Q500 169 453 176 Q304 199 119 201Z" fill="url(#slim-steel)" stroke="#dec6ff" strokeWidth="1.4"/>
-        <path d="M122 198 Q308 196 527 153" fill="none" stroke="#fff1ff" strokeWidth="1.8"/>
-        <path d="M124 191 Q313 189 519 154" fill="none" stroke="#fff" strokeWidth="1" opacity=".9"/>
-        <path d="M125 195 Q147 190 169 194 T210 191 T250 187 T291 183 T333 178 T376 172 T419 165 T459 160 L519 154" fill="none" stroke="#eacaff" strokeWidth="1.25"/>
-        <path d="M112 185 123 186 125 204 113 204Z" fill="url(#slim-hilt)" stroke="#efd8ff" strokeWidth="1.5"/>
-        <ellipse cx="108" cy="195" rx="8" ry="26" fill="#29153f" stroke="#d19aff" strokeWidth="2.5"/>
-        <ellipse cx="107" cy="195" rx="4" ry="19" fill="none" stroke="#a366ed" strokeWidth="1.5"/>
-        <g transform="translate(108 0) scale(1.35 1) translate(-108 0)">
-        <path d="M19 186 Q56 183 99 186 L99 204 Q55 207 20 204 Q14 196 19 186Z" fill="#21132f" stroke="#ab80de" strokeWidth="2"/>
-        {[25,38,51,64,77,90].map(x=><g key={x}><path d={`M${x} 186 l10 9 -10 10 -7 -10Z`} fill="#8151bd" stroke="#1d102d" strokeWidth="1.5"/><path d={`M${x-3} 195 l4 -4 4 4 -4 4Z`} fill="#d3a5ff"/></g>)}
-        <path d="M15 186 21 186 23 204 17 204 Q12 195 15 186Z" fill="url(#slim-hilt)" stroke="#e1b6ff"/>
-        </g>
-      </g>
-      <g className="shinzo-tag">
-        <path d="M-15 196 Q-29 213 -14 232" fill="none" stroke="#c797ff" strokeWidth="1.5"/>
-        <g transform="translate(-30 229) rotate(-9)">
-          <path d="M2 3 8 0 H55 L59 5 V24 L54 28 H5 L0 23Z" fill="#120c24" stroke="#ab70ff" strokeWidth="1.5"/>
-          <circle cx="8" cy="6" r="2" fill="#e8c7ff"/>
-          <text x="30" y="18" textAnchor="middle" fill="#ead6ff" fontSize="8" fontFamily="monospace" letterSpacing="1.2">SHINZO</text>
-        </g>
-      </g>
-      <g className="lightning-travel" fill="none" stroke="#f5dfff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M105 187 139 160 151 172 179 147 194 165 224 142 235 157 265 132 283 153 314 129 326 143 356 118 377 133 407 111 421 124 453 99 466 114 512 91"/>
-        <path d="M111 211 143 227 160 211 192 235 211 214 243 230 261 207 289 224 314 202 341 216 360 196 390 206 412 184 437 194 462 176 483 183 520 161"/>
-      </g>
-      <g className="slim-sparks" fill="#f8e9ff">
-        {[145,214,302,389,475].map((x,i)=><path key={x} d={`M${x} ${177-i*4} l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2Z`}/>)}
-      </g>
-    </g>
-  </svg>
+  const src = asset('shinzo-reference.png')
+  return <div className="shinzo-sample-art">
+    <img src={src} alt="SHINZO, a neon purple lightning sword with a flowing tassel" decoding="async" />
+    <img className="shinzo-light-glow" src={src} alt="" aria-hidden="true" decoding="async" />
+    <span className="shinzo-light-sweep" aria-hidden="true" />
+  </div>
 }
 
 function MagneticButton({ children, href, primary = false }: { children: ReactNode; href: string; primary?: boolean }) {
