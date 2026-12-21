@@ -47,3 +47,12 @@
 @keyframes anime-electric{0%,100%{opacity:.78}38%{opacity:1}43%{opacity:.5}47%{opacity:1}70%{opacity:.9}}
 @keyframes anime-trail{0%,100%{opacity:.6}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.anime-lightning,.anime-slash,.anime-sparks{animation:none!important}}
+
+.anime-katana .slim-sword{filter:drop-shadow(0 0 4px rgba(230,198,255,.9)) drop-shadow(0 0 13px rgba(157,74,255,.75))}
+.slim-lightning .lightning-halo{filter:drop-shadow(0 0 7px #a44fff)}
+.slim-lightning{animation:slim-electric 2.1s ease-in-out infinite}
+.slim-sweep{animation:slim-trail 3.2s ease-in-out infinite}
+.slim-sparks{filter:drop-shadow(0 0 5px #c583ff);animation:slim-electric 1.6s ease-in-out infinite}
+@keyframes slim-electric{0%,100%{opacity:.7}25%{opacity:1}29%{opacity:.52}34%{opacity:1}67%{opacity:.87}72%{opacity:.62}76%{opacity:1}}
+@keyframes slim-trail{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.slim-lightning,.slim-sweep,.slim-sparks{animation:none!important}}
