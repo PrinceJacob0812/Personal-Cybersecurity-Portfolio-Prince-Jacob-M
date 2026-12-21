@@ -98,7 +98,7 @@ function HeroScene() {
 
 function ShinzoArtwork() {
   return <div className="shinzo-serpent">
-    <img src={asset('shinzo-serpent-v2.svg')} alt="SHINZO black and violet coiled serpent crest with animated lightning" decoding="async" />
+    <img src={asset('shinzo-animated-serpent.svg')} alt="SHINZO black and violet coiled serpent crest with animated lightning" decoding="async" />
   </div>
 }
 
