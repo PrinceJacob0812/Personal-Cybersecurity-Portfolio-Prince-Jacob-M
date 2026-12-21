@@ -1,3 +1,4 @@
+import SerpentScene from './SerpentScene'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion'
@@ -97,9 +98,7 @@ function HeroScene() {
 }
 
 function ShinzoArtwork() {
-  return <div className="shinzo-serpent">
-    <img src={asset('shinzo-animated-serpent.svg')} alt="SHINZO black and violet coiled serpent crest with animated lightning" decoding="async" />
-  </div>
+  return <SerpentScene />
 }
 
 function MagneticButton({ children, href, primary = false }: { children: ReactNode; href: string; primary?: boolean }) {
