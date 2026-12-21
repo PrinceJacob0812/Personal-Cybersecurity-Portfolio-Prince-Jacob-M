@@ -195,11 +195,17 @@ function App() {
 
   useEffect(()=>{
     let cancelled=false
-    fetch('https://api.github.com/users/PrinceJacob0812/repos?sort=updated&per_page=8')
+    const controller=new AbortController()
+    const timeout=window.setTimeout(()=>{
+      controller.abort()
+      if(!cancelled)setRepoStatus('GITHUB PROFILE LINKED')
+    },5000)
+    fetch('https://api.github.com/users/PrinceJacob0812/repos?sort=updated&per_page=8',{signal:controller.signal})
       .then(r=>{if(!r.ok)throw new Error('GitHub API unavailable');return r.json()})
       .then(data=>{if(cancelled)return;setRepos(Array.isArray(data)?data:[]);setRepoStatus('LIVE PUBLIC REPOSITORIES')})
       .catch(()=>{if(!cancelled)setRepoStatus('GITHUB PROFILE LINKED')})
-    return ()=>{cancelled=true}
+      .finally(()=>window.clearTimeout(timeout))
+    return ()=>{cancelled=true;window.clearTimeout(timeout);controller.abort()}
   },[])
 
   useEffect(()=>{
@@ -279,7 +285,7 @@ function App() {
 
       <section className="skills-section section-pad" id="capabilities">
         <div className="page-width"><SectionLabel n="02">CAPABILITY MATRIX</SectionLabel><div className="section-heading-row"><h2 className="display-heading gsap-reveal">Skills with <em>purpose.</em></h2><p>Practical security knowledge, engineering foundations and the tools I use to keep learning.</p></div>
-          <div className="skills-grid">{skillGroups.map((group,i)=>{const Icon=group.icon;return <motion.article className="skill-card" key={group.title} initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{delay:i*.07,duration:.55}} whileHover={{y:-7,rotateX:2}}><div className="skill-card-top"><span>0{i+1} / CAPABILITY</span><Icon size={22}/></div><h3>{group.title}</h3><p>{group.desc}</p><div className="tag-cloud">{group.tags.map(t=><span key={t}>{t}</span>)}</div></motion.article>})}</div>
+          <div className="skills-grid">{skillGroups.map((group,i)=>{const Icon=group.icon;return <motion.article className="skill-card" key={group.title} initial={false} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{delay:i*.07,duration:.55}} whileHover={{y:-7,rotateX:2}}><div className="skill-card-top"><span>0{i+1} / CAPABILITY</span><Icon size={22}/></div><h3>{group.title}</h3><p>{group.desc}</p><div className="tag-cloud">{group.tags.map(t=><span key={t}>{t}</span>)}</div></motion.article>})}</div>
         </div>
       </section>
 
@@ -300,7 +306,7 @@ function App() {
 
       <section className="work-section section-pad" id="work"><div className="page-width">
         <SectionLabel n="04">SELECTED WORK / ENGINEERING LOG</SectionLabel><div className="section-heading-row"><h2 className="display-heading">Proof of <em>practice.</em></h2><a className="text-link" href={`${GITHUB}?tab=repositories`} target="_blank" rel="noreferrer">ALL REPOSITORIES <ArrowUpRight size={15}/></a></div>
-        <div className="projects-grid">{projects.map((p,i)=><motion.button key={p.title} className="project-card" onClick={()=>setProject(p)} initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{delay:(i%3)*.07}} whileHover={{y:-5}}><span className="project-index">PROJECT / {String(i+1).padStart(2,'0')}</span><span className="project-type">{p.type}</span><h3>{p.title}</h3><p>{p.description}</p><div className="project-foot"><span>{p.stack.slice(0,3).join(' · ')}</span><ArrowUpRight size={17}/></div></motion.button>)}</div>
+        <div className="projects-grid">{projects.map((p,i)=><motion.button key={p.title} className="project-card" onClick={()=>setProject(p)} initial={false} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{delay:(i%3)*.07}} whileHover={{y:-5}}><span className="project-index">PROJECT / {String(i+1).padStart(2,'0')}</span><span className="project-type">{p.type}</span><h3>{p.title}</h3><p>{p.description}</p><div className="project-foot"><span>{p.stack.slice(0,3).join(' · ')}</span><ArrowUpRight size={17}/></div></motion.button>)}</div>
         <div className="github-live"><div><span className="live-dot"/><span>{repoStatus}</span></div><div className="repo-list">{repos.slice(0,6).map(repo=><a key={repo.id} href={repo.html_url} target="_blank" rel="noreferrer"><span>{repo.name}</span><small>{repo.language||'SOURCE'}</small><ArrowUpRight size={13}/></a>)}</div><a className="github-profile-link" href={GITHUB} target="_blank" rel="noreferrer"><Github size={16}/> VIEW GITHUB PROFILE <ArrowUpRight size={14}/></a></div>
       </div></section>
 
@@ -320,7 +326,7 @@ function App() {
     <nav className="gesture-nav" aria-label="Section navigation"><button aria-label="Previous section" onClick={()=>navigate(sectionIds[Math.max(0,activeIndex-1)])} disabled={activeIndex===0}><ChevronLeft/></button><span>{String(activeIndex+1).padStart(2,"0")} / 07 · SWIPE OR TAP</span><button aria-label="Next section" onClick={()=>navigate(sectionIds[Math.min(sectionIds.length-1,activeIndex+1)])} disabled={activeIndex===sectionIds.length-1}><ChevronRight/></button></nav>
     <div className="system-hud"><span className="live-dot"/><span>{menuSignal}</span><span className="hud-divider"/> <span>TOUCH / SWIPE ENABLED</span></div>
     <button className="terminal-trigger" onClick={()=>setTerminalOpen(!terminalOpen)} aria-label="Open interaction console"><Terminal size={18}/></button>
-    <AnimatePresence>{terminalOpen&&<motion.div className="terminal-panel" initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} exit={{opacity:0,y:20}}><button onClick={()=>setTerminalOpen(false)}><X size={14}/></button><b>PRINCE@SECURITY-REALM:~$ help</b><p>SWIPE LEFT / RIGHT — NAVIGATE SCENES</p><p>TAP PHOENIX / DRAGON — OPEN PROJECT DOSSIER</p><p>TAP PROJECT CARD — INSPECT WORK</p><p>ARROW UP / DOWN — MOVE BETWEEN SECTIONS</p><p>ESC — CLOSE ACTIVE PANEL</p></motion.div>}</AnimatePresence>
+    <AnimatePresence>{terminalOpen&&<motion.div className="terminal-panel" initial={false} animate={{opacity:1,y:0}} exit={{opacity:0,y:20}}><button onClick={()=>setTerminalOpen(false)}><X size={14}/></button><b>PRINCE@SECURITY-REALM:~$ help</b><p>SWIPE LEFT / RIGHT — NAVIGATE SCENES</p><p>TAP PHOENIX / DRAGON — OPEN PROJECT DOSSIER</p><p>TAP PROJECT CARD — INSPECT WORK</p><p>ARROW UP / DOWN — MOVE BETWEEN SECTIONS</p><p>ESC — CLOSE ACTIVE PANEL</p></motion.div>}</AnimatePresence>
     <AnimatePresence>{dossier&&<DossierModal dossier={dossier} close={()=>setDossier(null)}/>}</AnimatePresence>
     <AnimatePresence>{project&&<ProjectModal project={project} close={()=>setProject(null)}/>}</AnimatePresence>
     <AnimatePresence>{mobileHint&&<motion.div className="gesture-hint" initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} exit={{opacity:0}}><Sparkles size={13}/> TRY SWIPING LEFT / RIGHT TO NAVIGATE</motion.div>}</AnimatePresence>
