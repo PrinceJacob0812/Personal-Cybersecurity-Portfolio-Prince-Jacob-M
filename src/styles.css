@@ -90,3 +90,17 @@
 .shinzo-card .realm-art .shinzo-serpent img{width:94%;height:100%;max-height:365px;object-fit:contain;animation:none;filter:drop-shadow(0 0 18px rgba(145,63,255,.38));mix-blend-mode:normal}
 @keyframes serpent-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){.shinzo-serpent{animation:none!important}}
+
+
+/* SHINZO's projected serpent sculpture */
+.shinzo-card {
+  background: radial-gradient(ellipse at 50% 37%, #23113d 0%, #100a1c 38%, #08060e 73%);
+  border-color: rgba(174, 111, 255, .4);
+}
+.shinzo-card .realm-art { inset: 62px 8px 195px; overflow: hidden; }
+.shinzo-card .realm-art .art-orbit { display: none; }
+.shinzo-scene { position: relative; z-index: 2; width: 100%; height: 100%; min-width: 0; min-height: 0; }
+.shinzo-scene canvas { display: block; width: 100%; height: 100%; }
+@media (max-width: 680px) {
+  .shinzo-card .realm-art { inset: 62px 5px 190px; }
+}
