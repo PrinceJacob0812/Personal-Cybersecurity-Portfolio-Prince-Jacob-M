@@ -22,3 +22,19 @@
 
 .orbital-scene{width:100%;height:100%;display:block}.scene-orbits{transform-origin:250px 250px;animation:scene-turn 32s linear infinite}.hero-canvas{display:grid;place-items:center}.signal-backdrop{filter:none;inset:-12%;opacity:.35;mix-blend-mode:normal}.app-shell{animation:none!important;will-change:auto;background:#05080b}.shinzo-card .realm-art img{filter:drop-shadow(0 0 24px rgba(188,113,255,.5))}.gsap-reveal{opacity:1;transform:none}@keyframes scene-turn{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.scene-orbits{animation:none!important}}
+
+/* Touch navigation and the SHINZO katana */
+.app-shell{touch-action:pan-y pinch-zoom}
+.signal-backdrop{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:1;overflow:hidden;filter:none;mix-blend-mode:normal;background:transparent;animation:none!important}
+.signal-backdrop:before,.signal-backdrop:after{content:"";position:absolute;width:75vmax;height:75vmax;border-radius:50%;pointer-events:none;will-change:transform}
+.signal-backdrop:before{left:-34vmax;top:-32vmax;background:radial-gradient(circle,rgba(30,255,147,.25),rgba(30,255,147,.09) 38%,transparent 68%);animation:green-current 9s ease-in-out infinite alternate}
+.signal-backdrop:after{right:-34vmax;bottom:-32vmax;background:radial-gradient(circle,rgba(170,73,255,.32),rgba(120,65,255,.12) 40%,transparent 68%);animation:violet-current 7s ease-in-out infinite alternate}
+@keyframes green-current{to{transform:translate(35vw,32vh) scale(1.15)}}
+@keyframes violet-current{to{transform:translate(-32vw,-28vh) scale(1.2)}}
+.shinzo-art{position:relative;z-index:2;width:90%;height:100%;max-height:370px;overflow:visible}
+.katana-blade{filter:drop-shadow(0 0 9px rgba(189,121,255,.8))}
+.lightning-bolts{filter:drop-shadow(0 0 6px #ab60ff);stroke-dasharray:18 5;animation:lightning-flow .7s linear infinite}
+.shinzo-art .katana-blade{animation:katana-glow 2.4s ease-in-out infinite alternate}
+@keyframes lightning-flow{to{stroke-dashoffset:-46}}
+@keyframes katana-glow{to{filter:drop-shadow(0 0 16px rgba(213,158,255,1))}}
+@media(prefers-reduced-motion:reduce){.signal-backdrop:before,.signal-backdrop:after,.lightning-bolts,.shinzo-art .katana-blade{animation:none!important}}
