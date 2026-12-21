@@ -86,3 +86,5 @@
 @keyframes design-glow{0%,100%{opacity:.28}48%{opacity:.52}52%{opacity:.2}60%{opacity:.4}}
 @keyframes design-bolts{0%{stroke-dashoffset:0;opacity:.25}40%{opacity:.8}100%{stroke-dashoffset:-264;opacity:.25}}
 @media(prefers-reduced-motion:reduce){.shinzo-design-art,.shinzo-design-glow,.shinzo-design-bolts{animation:none!important}.shinzo-design-bolts{display:none}}
+
+.shinzo-design-art{mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
