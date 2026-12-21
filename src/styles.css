@@ -144,3 +144,94 @@
 @media (prefers-reduced-motion: reduce) {
   .sz-creature, .sz-halo, .sz-electric, .sz-tongue, .sz-sparks { animation: none !important; }
 }
+
+
+/* SHINZO project card */
+.shinzo-card {
+  container-type: inline-size;
+  background: radial-gradient(ellipse at 28% 37%, #25113e 0%, #10091d 37%, #08060e 75%);
+  border-color: #63339a;
+}
+.shinzo-card:before {
+  border-color: rgba(168, 91, 255, .35);
+  inset: 9px;
+  clip-path: polygon(0 0, 28% 0, 28% 1%, 1% 1%, 1% 23%, 0 23%, 0 100%, 24% 100%, 24% 99%, 1% 99%, 1% 80%, 0 80%, 0 0, 100% 0, 100% 24%, 99% 24%, 99% 1%, 76% 1%, 76% 0, 100% 0, 100% 100%, 72% 100%, 72% 99%, 99% 99%, 99% 78%, 100% 78%, 100% 100%);
+  pointer-events: none;
+}
+.shinzo-card:after {
+  animation: none;
+  inset: 0;
+  background: linear-gradient(125deg, rgba(153, 66, 255, .17), transparent 26%, transparent 75%, rgba(112, 36, 208, .13));
+}
+.shinzo-card .realm-top { letter-spacing: 1.3px; }
+.shinzo-card .realm-art { overflow: hidden; }
+.shinzo-card .realm-art .art-orbit { display: none; }
+.dragon-illustration { width: 100%; height: 100%; max-height: 430px; overflow: visible; }
+.sd-dragon { transform-origin: 50% 78%; animation: sd-float 5s ease-in-out infinite; }
+.sd-orbit { transform-origin: 48% 50%; animation: sd-turn 32s linear infinite; }
+.sd-energy { animation: sd-flash 3.6s ease-in-out infinite; }
+.sd-spark { animation: sd-glint 2.8s ease-in-out infinite alternate; }
+@keyframes sd-float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-3px) rotate(1deg); }
+}
+@keyframes sd-turn { to { transform: rotate(360deg); } }
+@keyframes sd-flash {
+  0%, 100% { opacity: .75; }
+  42% { opacity: 1; }
+  46% { opacity: .45; }
+  49% { opacity: 1; }
+}
+@keyframes sd-glint { from { opacity: .45; } to { opacity: 1; } }
+@media (min-width: 1050px) {
+  .realms-grid { grid-template-columns: minmax(280px, .8fr) minmax(0, 1.2fr); }
+}
+@container (min-width: 540px) {
+  .shinzo-card .realm-art {
+    inset: 72px 51% 65px 12px;
+    border-right: 1px solid rgba(170, 95, 255, .28);
+    overflow: visible;
+    align-content: center;
+  }
+  .shinzo-card .dragon-illustration { height: 78%; max-height: 380px; }
+  .shinzo-card .realm-art:after {
+    content: "SHINZO";
+    position: absolute;
+    bottom: 12%;
+    left: 0;
+    right: 7px;
+    text-align: center;
+    font: 900 italic clamp(24px, 6cqw, 48px)/1 var(--display);
+    letter-spacing: -.08em;
+    color: #d8b4ff;
+    text-shadow: 0 0 22px rgba(163, 66, 255, .65);
+    pointer-events: none;
+  }
+  .shinzo-card .realm-bottom {
+    top: 105px;
+    bottom: 30px;
+    left: 52%;
+    right: 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .shinzo-card .realm-bottom h3 {
+    font-size: clamp(37px, 7cqw, 58px);
+    letter-spacing: -.075em;
+    color: #e4caff;
+    text-shadow: 0 0 25px rgba(162, 65, 255, .35);
+  }
+  .shinzo-card .realm-bottom p { margin-top: 18px; font-size: 13px; color: #c1b5d0; }
+  .shinzo-card .realm-stack {
+    margin-top: 12px;
+    padding: 12px 0;
+    border-top: 1px solid rgba(170, 95, 255, .23);
+    border-bottom: 1px solid rgba(170, 95, 255, .23);
+    line-height: 2;
+  }
+  .shinzo-card .realm-cta { margin-top: auto; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sd-dragon, .sd-orbit, .sd-energy, .sd-spark { animation: none !important; }
+}
