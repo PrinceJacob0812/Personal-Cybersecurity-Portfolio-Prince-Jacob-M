@@ -97,68 +97,61 @@ function HeroScene() {
 }
 
 function ShinzoArtwork() {
-  return <svg className="shinzo-art anime-katana" viewBox="0 0 540 390" role="img" aria-label="Anime illustration of a long silver katana surrounded by purple lightning">
+  return <svg className="shinzo-art anime-katana" viewBox="0 0 540 390" role="img" aria-label="Slim anime katana with animated violet lightning">
     <defs>
-      <linearGradient id="anime-steel" x1="0" y1="0" x2=".15" y2="1">
-        <stop stopColor="#ffffff"/><stop offset=".16" stopColor="#f2e9ff"/><stop offset=".35" stopColor="#a991ec"/>
-        <stop offset=".49" stopColor="#47377c"/><stop offset=".56" stopColor="#f1dcff"/><stop offset=".78" stopColor="#a376ed"/><stop offset="1" stopColor="#42256f"/>
+      <linearGradient id="slim-steel" x1="0" y1="0" x2="0" y2="1">
+        <stop stopColor="#fff"/><stop offset=".22" stopColor="#e8dcff"/><stop offset=".43" stopColor="#a590e8"/>
+        <stop offset=".52" stopColor="#594191"/><stop offset=".61" stopColor="#f3dfff"/><stop offset="1" stopColor="#8e6bc9"/>
       </linearGradient>
-      <linearGradient id="anime-metal" x1="0" y1="0" x2="1" y2="1">
-        <stop stopColor="#f7dbff"/><stop offset=".3" stopColor="#ad76e9"/><stop offset=".6" stopColor="#39204e"/><stop offset=".82" stopColor="#cf96ff"/><stop offset="1" stopColor="#694491"/>
+      <linearGradient id="slim-hilt" x1="0" y1="0" x2="1" y2="1">
+        <stop stopColor="#e7c0ff"/><stop offset=".35" stopColor="#7d46bb"/><stop offset=".6" stopColor="#27133d"/><stop offset="1" stopColor="#b679ed"/>
       </linearGradient>
-      <radialGradient id="anime-halo"><stop stopColor="#e3abff" stopOpacity=".38"/><stop offset=".56" stopColor="#9b43ff" stopOpacity=".18"/><stop offset="1" stopColor="#8c3aff" stopOpacity="0"/></radialGradient>
-      <linearGradient id="anime-trail" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#9b4dff" stopOpacity="0"/><stop offset=".45" stopColor="#bb6eff" stopOpacity=".6"/><stop offset=".8" stopColor="#f7dcff"/><stop offset="1" stopColor="#b26dff" stopOpacity="0"/></linearGradient>
+      <radialGradient id="slim-aura"><stop stopColor="#bb6aff" stopOpacity=".32"/><stop offset=".55" stopColor="#7532eb" stopOpacity=".16"/><stop offset="1" stopColor="#7334ff" stopOpacity="0"/></radialGradient>
+      <linearGradient id="slim-sweep" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#7c2fff" stopOpacity="0"/><stop offset=".5" stopColor="#b570ff" stopOpacity=".6"/><stop offset=".85" stopColor="#f1caff"/><stop offset="1" stopColor="#be80ff" stopOpacity="0"/></linearGradient>
     </defs>
-    <g className="anime-halo">
-      <circle cx="280" cy="185" r="164" fill="url(#anime-halo)"/>
-      <g fill="none" stroke="#b67eff">
-        <circle cx="280" cy="185" r="115" opacity=".22"/><circle cx="280" cy="185" r="124" strokeDasharray="2 8" opacity=".36"/>
-        <path d="M166 203 A115 115 0 0 1 326 80 M376 122 A115 115 0 0 1 250 296" strokeWidth="2" opacity=".42"/>
-      </g>
-      {Array.from({length:28},(_,i)=><circle key={i} cx={(i*83+17)%530} cy={(i*61+27)%374} r={i%4===0?2:1} fill={i%3===0?"#f5daff":"#a564ff"} opacity={.3+(i%5)*.13}/>)}
+    <ellipse cx="285" cy="185" rx="240" ry="152" fill="url(#slim-aura)"/>
+    <g fill="none" stroke="#a86bff" opacity=".3">
+      <circle cx="279" cy="190" r="114"/><circle cx="279" cy="190" r="123" strokeDasharray="2 7"/>
+      <path d="M36 306 Q246 358 508 50 M52 325 Q264 362 523 62" strokeWidth="1.4"/>
     </g>
-    <g className="anime-slash" fill="none" stroke="url(#anime-trail)" strokeLinecap="round">
-      <path d="M25 320 Q210 382 510 42" strokeWidth="5" opacity=".8"/>
-      <path d="M50 341 Q256 382 518 69" strokeWidth="1.5" opacity=".65"/>
-      <path d="M14 295 Q197 336 474 61" strokeWidth="2" opacity=".48"/>
+    <g className="slim-sweep" fill="none" stroke="url(#slim-sweep)" strokeLinecap="round">
+      <path d="M18 312 Q248 368 523 37" strokeWidth="4"/>
+      <path d="M38 332 Q258 368 529 62" strokeWidth="1.4"/>
+      <path d="M7 287 Q204 331 492 56" strokeWidth="2"/>
     </g>
-    <g className="anime-lightning" fill="none" strokeLinejoin="miter" strokeLinecap="round">
-      <g stroke="#923cff" strokeWidth="9" opacity=".56">
-        <path d="M22 232 90 211 75 184 130 193 112 155 184 165 163 132 224 140"/>
-        <path d="M270 62 292 84 280 105 328 97 309 126 368 112 352 142 411 129 398 151 483 132"/>
-        <path d="M320 256 369 224 355 251 406 220 396 243 455 211 444 232 514 199"/>
+    <g transform="rotate(-32 270 195)">
+      <g className="slim-lightning" fill="none" strokeLinejoin="miter" strokeLinecap="round">
+        <g className="lightning-halo" stroke="#8c37ff" strokeWidth="8">
+          <path d="M104 187 139 160 151 172 179 147 194 165 224 142 235 157 265 132 283 153 314 129 326 143 356 118 377 133 407 111 421 124 453 99 466 114 512 91"/>
+          <path d="M111 211 143 227 160 211 192 235 211 214 243 230 261 207 289 224 314 202 341 216 360 196 390 206 412 184 437 194 462 176 483 183 520 161"/>
+          <path d="M194 165 180 132 193 126 181 107 M326 143 341 109 331 101 347 82 M412 184 426 215 444 207 459 222"/>
+        </g>
+        <g stroke="#c68aff" strokeWidth="3">
+          <path d="M104 187 139 160 151 172 179 147 194 165 224 142 235 157 265 132 283 153 314 129 326 143 356 118 377 133 407 111 421 124 453 99 466 114 512 91"/>
+          <path d="M111 211 143 227 160 211 192 235 211 214 243 230 261 207 289 224 314 202 341 216 360 196 390 206 412 184 437 194 462 176 483 183 520 161"/>
+          <path d="M194 165 180 132 193 126 181 107 M326 143 341 109 331 101 347 82 M412 184 426 215 444 207 459 222"/>
+        </g>
+        <g stroke="#f6e4ff" strokeWidth="1.1" opacity=".95">
+          <path d="M104 187 139 160 151 172 179 147 194 165 224 142 235 157 265 132 283 153 314 129 326 143 356 118 377 133 407 111 421 124 453 99 466 114 512 91"/>
+          <path d="M111 211 143 227 160 211 192 235 211 214 243 230 261 207 289 224 314 202 341 216 360 196 390 206 412 184 437 194 462 176 483 183 520 161"/>
+        </g>
       </g>
-      <g stroke="#d8adff" strokeWidth="3.3">
-        <path d="M22 232 90 211 75 184 130 193 112 155 184 165 163 132 224 140"/>
-        <path d="M270 62 292 84 280 105 328 97 309 126 368 112 352 142 411 129 398 151 483 132"/>
-        <path d="M320 256 369 224 355 251 406 220 396 243 455 211 444 232 514 199"/>
+      <g className="slim-sword">
+        <path d="M119 189 Q316 187 532 151 Q500 169 453 176 Q304 199 119 201Z" fill="#372059" stroke="#180c2d" strokeWidth="5" strokeLinejoin="round"/>
+        <path d="M119 189 Q316 187 532 151 Q500 169 453 176 Q304 199 119 201Z" fill="url(#slim-steel)" stroke="#dec6ff" strokeWidth="1.4"/>
+        <path d="M122 198 Q308 196 527 153" fill="none" stroke="#fff1ff" strokeWidth="1.8"/>
+        <path d="M124 191 Q313 189 519 154" fill="none" stroke="#fff" strokeWidth="1" opacity=".9"/>
+        <path d="M125 195 Q147 190 169 194 T210 191 T250 187 T291 183 T333 178 T376 172 T419 165 T459 160 L519 154" fill="none" stroke="#eacaff" strokeWidth="1.25"/>
+        <path d="M112 185 123 186 125 204 113 204Z" fill="url(#slim-hilt)" stroke="#efd8ff" strokeWidth="1.5"/>
+        <ellipse cx="108" cy="195" rx="8" ry="26" fill="#29153f" stroke="#d19aff" strokeWidth="2.5"/>
+        <ellipse cx="107" cy="195" rx="4" ry="19" fill="none" stroke="#a366ed" strokeWidth="1.5"/>
+        <path d="M19 186 Q56 183 99 186 L99 204 Q55 207 20 204 Q14 196 19 186Z" fill="#21132f" stroke="#ab80de" strokeWidth="2"/>
+        {[25,38,51,64,77,90].map(x=><g key={x}><path d={`M${x} 186 l10 9 -10 10 -7 -10Z`} fill="#8151bd" stroke="#1d102d" strokeWidth="1.5"/><path d={`M${x-3} 195 l4 -4 4 4 -4 4Z`} fill="#d3a5ff"/></g>)}
+        <path d="M15 186 21 186 23 204 17 204 Q12 195 15 186Z" fill="url(#slim-hilt)" stroke="#e1b6ff"/>
       </g>
-      <g stroke="#fff0ff" strokeWidth="1.1" opacity=".95">
-        <path d="M22 232 90 211 75 184 130 193 112 155 184 165 163 132 224 140"/>
-        <path d="M270 62 292 84 280 105 328 97 309 126 368 112 352 142 411 129 398 151 483 132"/>
-        <path d="M320 256 369 224 355 251 406 220 396 243 455 211 444 232 514 199"/>
+      <g className="slim-sparks" fill="#f8e9ff">
+        {[145,214,302,389,475].map((x,i)=><path key={x} d={`M${x} ${177-i*4} l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2Z`}/>)}
       </g>
-    </g>
-    <g transform="rotate(-29 270 195)">
-      <g className="anime-sword">
-        <path d="M158 180 Q320 177 518 144 Q492 174 446 183 Q301 208 158 207Z" fill="#431b78" stroke="#180c2e" strokeWidth="8" strokeLinejoin="round"/>
-        <path d="M158 180 Q320 177 518 144 Q492 174 446 183 Q301 208 158 207Z" fill="url(#anime-steel)" stroke="#e2caff" strokeWidth="2"/>
-        <path d="M163 199 Q328 199 505 151" fill="none" stroke="#fef3ff" strokeWidth="2.5" opacity=".95"/>
-        <path d="M169 191 Q191 186 215 191 T261 187 T310 181 T357 174 T401 167 T451 158 L502 149" fill="none" stroke="#f4d5ff" strokeWidth="2" opacity=".9"/>
-        <path d="M162 183 Q318 181 506 148" fill="none" stroke="#fff" strokeWidth="1.3" opacity=".8"/>
-        <path d="M155 176 166 177 169 210 156 210Z" fill="url(#anime-metal)" stroke="#e1baff" strokeWidth="2"/>
-        <ellipse cx="150" cy="194" rx="12" ry="35" fill="#321447" stroke="#d5a2ff" strokeWidth="3"/>
-        <ellipse cx="149" cy="194" rx="6" ry="26" fill="none" stroke="#aa65ef" strokeWidth="2"/>
-        <path d="M39 181 Q89 175 138 180 L139 207 Q91 209 39 205 Q31 192 39 181Z" fill="#160d28" stroke="#10091d" strokeWidth="7"/>
-        <path d="M39 181 Q89 175 138 180 L139 207 Q91 209 39 205 Q31 192 39 181Z" fill="#302044" stroke="#bb8be8" strokeWidth="2"/>
-        {[48,64,80,96,112,128].map(x=><g key={x}><path d={`M${x} 181 l13 13 -13 13 -8 -13Z`} fill="#a16be0" stroke="#1b102e" strokeWidth="1.6"/><path d={`M${x-4} 194 l5 -5 5 5 -5 5Z`} fill="#e5baff"/></g>)}
-        <path d="M34 181 42 180 44 206 36 206 Q30 193 34 181Z" fill="url(#anime-metal)" stroke="#d6aaff" strokeWidth="2"/>
-      </g>
-    </g>
-    <g className="anime-sparks" fill="#f8eaff">
-      <path d="M466 48 470 58 480 62 470 65 466 76 463 65 453 62 463 58Z"/>
-      <path d="M115 261 118 269 126 272 118 274 115 282 113 274 105 272 113 269Z"/>
-      <circle cx="378" cy="89" r="2.5"/><circle cx="191" cy="280" r="2"/><circle cx="436" cy="223" r="2"/>
     </g>
   </svg>
 }
