@@ -97,11 +97,8 @@ function HeroScene() {
 }
 
 function ShinzoArtwork() {
-  const src = asset('shinzo-reference.png')
-  return <div className="shinzo-sample-art">
-    <img src={src} alt="SHINZO, a neon purple lightning sword with a flowing tassel" decoding="async" />
-    <img className="shinzo-light-glow" src={src} alt="" aria-hidden="true" decoding="async" />
-    <span className="shinzo-light-sweep" aria-hidden="true" />
+  return <div className="shinzo-original-art">
+    <img src={asset('shinzo-original.svg')} alt="Original SHINZO fantasy illustration with violet lightning and a flowing tassel" />
   </div>
 }
 
