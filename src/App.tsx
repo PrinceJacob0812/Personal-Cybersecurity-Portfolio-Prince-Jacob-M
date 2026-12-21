@@ -98,7 +98,7 @@ function HeroScene() {
 
 function ShinzoArtwork() {
   return <div className="shinzo-original-art">
-    <img src={asset('shinzo-horizontal.svg')} alt="Original SHINZO fantasy illustration with violet lightning and a flowing tassel" />
+    <img src={asset('shinzo-arc.svg')} alt="Original SHINZO fantasy illustration with violet lightning and a flowing tassel" />
   </div>
 }
 
