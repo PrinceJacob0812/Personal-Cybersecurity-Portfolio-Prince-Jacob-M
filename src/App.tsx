@@ -97,8 +97,8 @@ function HeroScene() {
 }
 
 function ShinzoArtwork() {
-  return <div className="shinzo-emblem">
-    <img src={asset('shinzo-flow.svg')} alt="SHINZO metallic violet emblem with animated thunder" />
+  return <div className="shinzo-serpent">
+    <img src={asset('shinzo-serpent.svg')} alt="SHINZO black and violet coiled serpent crest with animated lightning" decoding="async" />
   </div>
 }
 
@@ -329,7 +329,7 @@ function App() {
             </motion.article>
             <motion.article className="realm-card shinzo-card" whileHover={{y:-9}} onClick={()=>setDossier('shinzo')} onKeyDown={e=>e.key==='Enter'&&setDossier('shinzo')} tabIndex={0} role="button" aria-label="Open SHINZO dossier">
               <div className="realm-top"><span>OFFENSIVE INTELLIGENCE / 002</span><span className="status-pill">IN DEVELOPMENT</span></div><div className="realm-art"><div className="art-orbit"/><ShinzoArtwork/></div>
-              <div className="realm-bottom"><span className="realm-code">SHINZO // KATANA PROTOCOL</span><h3>SHINZO</h3><p>AI-assisted offensive security concept for authorized reconnaissance, tool orchestration, vulnerability analysis and reporting.</p><div className="realm-stack">PYTHON · LINUX · NMAP · BURP SUITE · RECON · AI REPORTING</div><div className="realm-cta">OPEN OFFENSIVE DOSSIER <ArrowUpRight/></div></div>
+              <div className="realm-bottom"><span className="realm-code">SHINZO // SERPENT PROTOCOL</span><h3>SHINZO</h3><p>AI-assisted offensive security concept for authorized reconnaissance, tool orchestration, vulnerability analysis and reporting.</p><div className="realm-stack">PYTHON · LINUX · NMAP · BURP SUITE · RECON · AI REPORTING</div><div className="realm-cta">OPEN OFFENSIVE DOSSIER <ArrowUpRight/></div></div>
             </motion.article>
           </div>
         </div>
@@ -357,7 +357,7 @@ function App() {
     <nav className="gesture-nav" aria-label="Section navigation"><button aria-label="Previous section" onClick={()=>navigate(sectionIds[Math.max(0,activeIndex-1)])} disabled={activeIndex===0}><ChevronLeft/></button><span>{String(activeIndex+1).padStart(2,"0")} / 07 · SWIPE OR TAP</span><button aria-label="Next section" onClick={()=>navigate(sectionIds[Math.min(sectionIds.length-1,activeIndex+1)])} disabled={activeIndex===sectionIds.length-1}><ChevronRight/></button></nav>
     <div className="system-hud"><span className="live-dot"/><span>{menuSignal}</span><span className="hud-divider"/> <span>TOUCH / SWIPE ENABLED</span></div>
     <button className="terminal-trigger" onClick={()=>setTerminalOpen(!terminalOpen)} aria-label="Open interaction console"><Terminal size={18}/></button>
-    <AnimatePresence>{terminalOpen&&<motion.div className="terminal-panel" initial={false} animate={{opacity:1,y:0}} exit={{opacity:0,y:20}}><button onClick={()=>setTerminalOpen(false)}><X size={14}/></button><b>PRINCE@SECURITY-REALM:~$ help</b><p>SWIPE LEFT / RIGHT — NAVIGATE SCENES</p><p>TAP PHOENIX / KATANA — OPEN PROJECT DOSSIER</p><p>TAP PROJECT CARD — INSPECT WORK</p><p>ARROW UP / DOWN — MOVE BETWEEN SECTIONS</p><p>ESC — CLOSE ACTIVE PANEL</p></motion.div>}</AnimatePresence>
+    <AnimatePresence>{terminalOpen&&<motion.div className="terminal-panel" initial={false} animate={{opacity:1,y:0}} exit={{opacity:0,y:20}}><button onClick={()=>setTerminalOpen(false)}><X size={14}/></button><b>PRINCE@SECURITY-REALM:~$ help</b><p>SWIPE LEFT / RIGHT — NAVIGATE SCENES</p><p>TAP PHOENIX / SERPENT — OPEN PROJECT DOSSIER</p><p>TAP PROJECT CARD — INSPECT WORK</p><p>ARROW UP / DOWN — MOVE BETWEEN SECTIONS</p><p>ESC — CLOSE ACTIVE PANEL</p></motion.div>}</AnimatePresence>
     <AnimatePresence>{dossier&&<DossierModal dossier={dossier} close={()=>setDossier(null)}/>}</AnimatePresence>
     <AnimatePresence>{project&&<ProjectModal project={project} close={()=>setProject(null)}/>}</AnimatePresence>
     <AnimatePresence>{mobileHint&&<motion.div className="gesture-hint" initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} exit={{opacity:0}}><Sparkles size={13}/> TRY SWIPING LEFT / RIGHT TO NAVIGATE</motion.div>}</AnimatePresence>
