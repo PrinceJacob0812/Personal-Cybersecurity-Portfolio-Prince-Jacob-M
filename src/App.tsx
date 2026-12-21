@@ -96,6 +96,30 @@ function HeroScene() {
   </div>
 }
 
+function ShinzoArtwork() {
+  return <svg className="shinzo-art" viewBox="0 0 420 340" role="img" aria-label="SHINZO katana with purple lightning">
+    <defs>
+      <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#faf4ff"/><stop offset=".4" stopColor="#bfa3ff"/><stop offset=".72" stopColor="#6b36bc"/><stop offset="1" stopColor="#e0caff"/></linearGradient>
+      <linearGradient id="hilt" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#37234e"/><stop offset=".5" stopColor="#130c20"/><stop offset="1" stopColor="#784bb0"/></linearGradient>
+    </defs>
+    <g className="lightning-bolts" fill="none" stroke="#d5a1ff" strokeWidth="2.4" strokeLinejoin="round">
+      <path d="M35 95 83 109 68 139 118 130 98 166 158 152"/>
+      <path d="M255 28 244 69 273 61 254 100 292 91 280 121"/>
+      <path d="M302 168 344 150 335 176 386 169 370 191 411 185"/>
+      <path d="M97 252 129 237 120 263 158 250 147 278 177 267"/>
+    </g>
+    <g className="katana-blade" transform="rotate(-32 210 170)">
+      <path d="M145 158 Q254 151 382 121 Q353 147 307 159 Q221 179 145 178Z" fill="url(#steel)" stroke="#e6d5ff" strokeWidth="1.5"/>
+      <path d="M149 170 Q258 165 377 124" fill="none" stroke="#fff" strokeOpacity=".72" strokeWidth="1.3"/>
+      <path d="M145 153 151 153 154 182 147 183Z" fill="#d0a5ff" stroke="#f2dbff"/>
+      <ellipse cx="142" cy="169" rx="9" ry="25" fill="#452263" stroke="#d8a8ff" strokeWidth="2.4"/>
+      <path d="M59 157 134 158 136 179 60 180 Q52 169 59 157Z" fill="url(#hilt)" stroke="#b688f0" strokeWidth="2"/>
+      {[68,82,96,110,124].map(x=><path key={x} d={`M${x} 159 l10 10 -10 10 -7 -10Z`} fill="#a278e5" stroke="#251536"/>)}
+      <path d="M56 158 62 158 63 180 57 180Z" fill="#d0a5ff"/>
+    </g>
+  </svg>
+}
+
 function MagneticButton({ children, href, primary = false }: { children: ReactNode; href: string; primary?: boolean }) {
   const x = useMotionValue(0), y = useMotionValue(0)
   const sx = useSpring(x, { stiffness: 180, damping: 16 }), sy = useSpring(y, { stiffness: 180, damping: 16 })
@@ -169,7 +193,6 @@ function App() {
   const [mobileHint,setMobileHint] = useState(true)
   const [activeIndex,setActiveIndex] = useState(0)
   const rootRef = useRef<HTMLDivElement>(null)
-  const touchStart = useRef<{x:number;y:number;time:number}|null>(null)
   const sectionIds = useMemo(()=>['home','about','capabilities','realms','work','journey','contact'],[])
 
   const navigate = (id: string) => {
@@ -179,14 +202,29 @@ function App() {
   }
 
   useEffect(()=>{
-    const onScroll=()=>{
+    let frame=0
+    const currentSection=()=>{
+      const max=document.documentElement.scrollHeight-window.innerHeight
+      if(max>0 && window.scrollY>=max-4)return sectionIds.length-1
+      let index=0
+      sectionIds.forEach((id,i)=>{
+        const top=document.getElementById(id)?.getBoundingClientRect().top
+        if(top!==undefined && top<=window.innerHeight*.35)index=i
+      })
+      return index
+    }
+    const update=()=>{
+      frame=0
       const max=document.documentElement.scrollHeight-window.innerHeight
       setScrollProgress(max>0?window.scrollY/max:0)
+      setActiveIndex(currentSection())
     }
+    const onScroll=()=>{if(!frame)frame=requestAnimationFrame(update)}
     window.addEventListener('scroll',onScroll,{passive:true})
-    onScroll()
-    return ()=>window.removeEventListener('scroll',onScroll)
-  },[])
+    window.addEventListener('resize',onScroll)
+    update()
+    return ()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',onScroll);cancelAnimationFrame(frame)}
+  },[sectionIds])
 
   useEffect(()=>{
     const timer=setTimeout(()=>setMobileHint(false),6500)
@@ -219,30 +257,41 @@ function App() {
     return ()=>window.removeEventListener('keydown',onKey)
   },[sectionIds,dossier,project])
 
-  const onPointerDown=(e:React.PointerEvent)=>{
-    if(e.pointerType!=='touch')return
-    const target=e.target as HTMLElement
-    if(target.closest('a,button,input,textarea,select,[role="button"],.modal-backdrop')){touchStart.current=null;return}
-    touchStart.current={x:e.clientX,y:e.clientY,time:Date.now()}
-  }
-  const onPointerUp=(e:React.PointerEvent)=>{
-    const start=touchStart.current
-    touchStart.current=null
-    if(!start||e.pointerType!=='touch')return
-    const dx=e.clientX-start.x,dy=e.clientY-start.y,duration=Date.now()-start.time
-    if(Math.abs(dx)<64||Math.abs(dx)<Math.abs(dy)*1.25||duration>1200)return
-    const active=sectionIds.reduce((best,id,i)=>{
-      const rect=document.getElementById(id)?.getBoundingClientRect()
-      const distance=rect?Math.abs(rect.top+rect.height/2-window.innerHeight/2):Infinity
-      const bestRect=document.getElementById(sectionIds[best])?.getBoundingClientRect()
-      const bestDistance=bestRect?Math.abs(bestRect.top+bestRect.height/2-window.innerHeight/2):Infinity
-      return distance<bestDistance?i:best
-    },0)
-    const next=Math.max(0,Math.min(sectionIds.length-1,active+(dx<0?1:-1)))
-    if(next!==active){navigate(sectionIds[next]);setMenuSignal(`SWIPE / ${dx<0?'NEXT':'PREVIOUS'} SECTION`)}
-  }
+  useEffect(()=>{
+    let start:{x:number;y:number;time:number}|null=null
+    let lastSwipe=0
+    const onStart=(e:TouchEvent)=>{
+      const target=e.target as Element|null
+      if(e.touches.length!==1||target?.closest('a,button,input,textarea,select,.modal-backdrop,.gesture-nav')){start=null;return}
+      const t=e.touches[0]
+      start={x:t.clientX,y:t.clientY,time:Date.now()}
+    }
+    const onEnd=(e:TouchEvent)=>{
+      const s=start
+      start=null
+      if(!s||!e.changedTouches.length)return
+      const t=e.changedTouches[0],dx=t.clientX-s.x,dy=t.clientY-s.y
+      if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.2||Date.now()-s.time>1500)return
+      let index=0
+      sectionIds.forEach((id,i)=>{const top=document.getElementById(id)?.getBoundingClientRect().top;if(top!==undefined&&top<=window.innerHeight*.35)index=i})
+      if(window.scrollY>=document.documentElement.scrollHeight-window.innerHeight-4)index=sectionIds.length-1
+      const next=Math.max(0,Math.min(sectionIds.length-1,index+(dx<0?1:-1)))
+      if(next===index)return
+      lastSwipe=Date.now()
+      document.getElementById(sectionIds[next])?.scrollIntoView({behavior:'smooth',block:'start'})
+      setActiveIndex(next)
+      setMenuSignal(dx<0?'SWIPE / NEXT SECTION':'SWIPE / PREVIOUS SECTION')
+    }
+    const cancel=()=>{start=null}
+    const click=(e:MouseEvent)=>{if(Date.now()-lastSwipe<350){e.preventDefault();e.stopPropagation()}}
+    document.addEventListener('touchstart',onStart,{capture:true,passive:true})
+    document.addEventListener('touchend',onEnd,{capture:true,passive:true})
+    document.addEventListener('touchcancel',cancel,true)
+    document.addEventListener('click',click,true)
+    return ()=>{document.removeEventListener('touchstart',onStart,true);document.removeEventListener('touchend',onEnd,true);document.removeEventListener('touchcancel',cancel,true);document.removeEventListener('click',click,true)}
+  },[sectionIds])
 
-  return <div ref={rootRef} className="app-shell" onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={()=>{touchStart.current=null}}>
+  return <div ref={rootRef} className="app-shell">
     <div className="signal-backdrop" aria-hidden="true"/><div className="ambient ambient-green"/><div className="ambient ambient-purple"/><div className="noise-layer"/>
     <div className="scroll-progress" style={{transform:`scaleX(${scrollProgress})`}}/>
     <Header onNavigate={navigate}/>
@@ -297,8 +346,8 @@ function App() {
               <div className="realm-bottom"><span className="realm-code">THREXIA // PHOENIX PROTOCOL</span><h3>THREXIA</h3><p>AI-powered defensive security concept for telemetry, detection engineering, AI-assisted investigation and governed response.</p><div className="realm-stack">PYTHON · FASTAPI · KAFKA · SIGMA · MITRE ATT&CK · LANGGRAPH</div><div className="realm-cta">OPEN DEFENSIVE DOSSIER <ArrowUpRight/></div></div>
             </motion.article>
             <motion.article className="realm-card shinzo-card" whileHover={{y:-9}} onClick={()=>setDossier('shinzo')} onKeyDown={e=>e.key==='Enter'&&setDossier('shinzo')} tabIndex={0} role="button" aria-label="Open SHINZO dossier">
-              <div className="realm-top"><span>OFFENSIVE INTELLIGENCE / 002</span><span className="status-pill">IN DEVELOPMENT</span></div><div className="realm-art"><div className="art-orbit"/><img src={asset("shinzo-dragon.webp")} alt="SHINZO purple dragon"/></div>
-              <div className="realm-bottom"><span className="realm-code">SHINZO // DRAGON PROTOCOL</span><h3>SHINZO</h3><p>AI-assisted offensive security concept for authorized reconnaissance, tool orchestration, vulnerability analysis and reporting.</p><div className="realm-stack">PYTHON · LINUX · NMAP · BURP SUITE · RECON · AI REPORTING</div><div className="realm-cta">OPEN OFFENSIVE DOSSIER <ArrowUpRight/></div></div>
+              <div className="realm-top"><span>OFFENSIVE INTELLIGENCE / 002</span><span className="status-pill">IN DEVELOPMENT</span></div><div className="realm-art"><div className="art-orbit"/><ShinzoArtwork/></div>
+              <div className="realm-bottom"><span className="realm-code">SHINZO // KATANA PROTOCOL</span><h3>SHINZO</h3><p>AI-assisted offensive security concept for authorized reconnaissance, tool orchestration, vulnerability analysis and reporting.</p><div className="realm-stack">PYTHON · LINUX · NMAP · BURP SUITE · RECON · AI REPORTING</div><div className="realm-cta">OPEN OFFENSIVE DOSSIER <ArrowUpRight/></div></div>
             </motion.article>
           </div>
         </div>
@@ -326,7 +375,7 @@ function App() {
     <nav className="gesture-nav" aria-label="Section navigation"><button aria-label="Previous section" onClick={()=>navigate(sectionIds[Math.max(0,activeIndex-1)])} disabled={activeIndex===0}><ChevronLeft/></button><span>{String(activeIndex+1).padStart(2,"0")} / 07 · SWIPE OR TAP</span><button aria-label="Next section" onClick={()=>navigate(sectionIds[Math.min(sectionIds.length-1,activeIndex+1)])} disabled={activeIndex===sectionIds.length-1}><ChevronRight/></button></nav>
     <div className="system-hud"><span className="live-dot"/><span>{menuSignal}</span><span className="hud-divider"/> <span>TOUCH / SWIPE ENABLED</span></div>
     <button className="terminal-trigger" onClick={()=>setTerminalOpen(!terminalOpen)} aria-label="Open interaction console"><Terminal size={18}/></button>
-    <AnimatePresence>{terminalOpen&&<motion.div className="terminal-panel" initial={false} animate={{opacity:1,y:0}} exit={{opacity:0,y:20}}><button onClick={()=>setTerminalOpen(false)}><X size={14}/></button><b>PRINCE@SECURITY-REALM:~$ help</b><p>SWIPE LEFT / RIGHT — NAVIGATE SCENES</p><p>TAP PHOENIX / DRAGON — OPEN PROJECT DOSSIER</p><p>TAP PROJECT CARD — INSPECT WORK</p><p>ARROW UP / DOWN — MOVE BETWEEN SECTIONS</p><p>ESC — CLOSE ACTIVE PANEL</p></motion.div>}</AnimatePresence>
+    <AnimatePresence>{terminalOpen&&<motion.div className="terminal-panel" initial={false} animate={{opacity:1,y:0}} exit={{opacity:0,y:20}}><button onClick={()=>setTerminalOpen(false)}><X size={14}/></button><b>PRINCE@SECURITY-REALM:~$ help</b><p>SWIPE LEFT / RIGHT — NAVIGATE SCENES</p><p>TAP PHOENIX / KATANA — OPEN PROJECT DOSSIER</p><p>TAP PROJECT CARD — INSPECT WORK</p><p>ARROW UP / DOWN — MOVE BETWEEN SECTIONS</p><p>ESC — CLOSE ACTIVE PANEL</p></motion.div>}</AnimatePresence>
     <AnimatePresence>{dossier&&<DossierModal dossier={dossier} close={()=>setDossier(null)}/>}</AnimatePresence>
     <AnimatePresence>{project&&<ProjectModal project={project} close={()=>setProject(null)}/>}</AnimatePresence>
     <AnimatePresence>{mobileHint&&<motion.div className="gesture-hint" initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} exit={{opacity:0}}><Sparkles size={13}/> TRY SWIPING LEFT / RIGHT TO NAVIGATE</motion.div>}</AnimatePresence>
