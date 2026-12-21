@@ -98,7 +98,7 @@ function HeroScene() {
 
 function ShinzoArtwork() {
   return <div className="shinzo-emblem">
-    <img src={asset('shinzo-emblem.svg?v=2')} alt="SHINZO metallic violet emblem with animated thunder" />
+    <img src={asset('shinzo-flow.svg')} alt="SHINZO metallic violet emblem with animated thunder" />
   </div>
 }
 
