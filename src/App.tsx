@@ -97,8 +97,14 @@ function HeroScene() {
 }
 
 function ShinzoArtwork() {
-  return <div className="shinzo-original-art">
-    <img src={asset('shinzo-cinematic.svg')} alt="Original SHINZO fantasy illustration with violet lightning and a flowing tassel" />
+  return <div className="shinzo-design-art">
+    <div className="shinzo-design-glow" aria-hidden="true" />
+    <img src={asset('shinzo-design.jpeg')} alt="SHINZO design by Prince Jacob, with metallic violet lettering and lightning" />
+    <svg className="shinzo-design-bolts" viewBox="0 0 1600 533" aria-hidden="true">
+      <path d="M1030 151 1081 112 1098 118 1148 77 1160 87 1210 46 M1210 46 1238 31" />
+      <path d="M190 380 235 347 253 355 297 316 321 327 352 294" />
+      <path d="M825 430 866 423 896 402 913 406 954 379" />
+    </svg>
   </div>
 }
 
