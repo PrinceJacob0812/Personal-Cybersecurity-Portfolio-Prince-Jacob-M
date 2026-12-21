@@ -1,5 +1,5 @@
 export default function SerpentScene() {
-  const neck = 'M218 91 C184 112 137 132 133 177 C128 219 182 244 245 264 L263 234 C218 216 174 203 177 178 C180 150 229 134 257 108 Z'
+  const neck = 'M218 91 C184 112 137 132 133 177 C128 219 182 250 261 297 L289 272 C225 238 174 203 177 178 C180 150 229 134 257 108 Z'
   const back = 'M79 218 C100 195 160 190 225 192 C299 193 356 211 369 237 C389 274 340 306 247 311 C164 315 86 297 65 264 C54 247 63 229 79 218 Z M111 235 C102 247 137 265 201 272 C272 280 333 266 337 247 C342 229 285 215 220 213 C165 211 123 220 111 235 Z'
   const front = 'M66 246 C91 270 155 286 231 282 C307 278 349 257 368 232 C380 251 365 279 342 294 C307 318 249 327 182 321 C120 316 77 299 65 277 C58 265 60 255 66 246 Z'
   const hood = 'M213 83 C192 63 170 63 149 78 C127 94 115 121 109 147 C102 171 115 196 139 209 C137 185 149 163 169 148 C189 131 217 120 240 105 C232 97 223 89 213 83 Z'
@@ -55,9 +55,9 @@ export default function SerpentScene() {
       <path d={neck} fill="url(#sz-body)" stroke="#110a20" strokeWidth="5"/>
       <path d={neck} fill="url(#sz-scales)" opacity=".87"/>
       <g clipPath="url(#sz-neck-clip)">
-        <path d="M247 105 C212 133 163 148 159 180 C154 212 204 232 259 248" fill="none" stroke="#160e25" strokeWidth="22"/>
-        <path d="M247 105 C212 133 163 148 159 180 C154 212 204 232 259 248" fill="none" stroke="url(#sz-belly)" strokeWidth="17"/>
-        <path d="M247 105 C212 133 163 148 159 180 C154 212 204 232 259 248" fill="none" stroke="#251331" strokeWidth="17" strokeDasharray="1.8 7"/>
+        <path d="M247 105 C212 133 163 148 159 180 C154 212 210 246 277 282" fill="none" stroke="#160e25" strokeWidth="22"/>
+        <path d="M247 105 C212 133 163 148 159 180 C154 212 210 246 277 282" fill="none" stroke="url(#sz-belly)" strokeWidth="17"/>
+        <path d="M247 105 C212 133 163 148 159 180 C154 212 210 246 277 282" fill="none" stroke="#251331" strokeWidth="17" strokeDasharray="1.8 7"/>
       </g>
       <path d="M216 96 C181 117 141 140 138 176 C135 195 147 212 168 225" fill="none" stroke="#c07fff" strokeWidth="2.3" opacity=".85"/>
       <path d={front} fill="url(#sz-body)" stroke="#120b21" strokeWidth="5"/>
