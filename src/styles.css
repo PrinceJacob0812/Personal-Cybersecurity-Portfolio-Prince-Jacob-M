@@ -235,3 +235,20 @@
 @media (prefers-reduced-motion: reduce) {
   .sd-dragon, .sd-orbit, .sd-energy, .sd-spark { animation: none !important; }
 }
+
+
+/* SHINZO interactive serpent: subtle breathing, glow and pointer/touch response */
+.shinzo-card .realm-art{perspective:1000px;isolation:isolate}
+.shinzo-card .realm-art:before{content:"";position:absolute;width:min(72%,330px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(145,65,225,.28),rgba(57,20,95,.1) 48%,transparent 72%);filter:blur(12px);animation:shinzo-aura-breathe 4.8s ease-in-out infinite;pointer-events:none}
+.shinzo-card .shinzo-illustration{transform:perspective(900px) translate3d(var(--serpent-dx,0px),var(--serpent-dy,0px),0) rotateX(var(--serpent-x,0deg)) rotateY(var(--serpent-y,0deg));transform-origin:center;transition:transform 240ms cubic-bezier(.2,.75,.25,1),filter 350ms ease;filter:drop-shadow(0 0 16px rgba(157,83,255,.48)) drop-shadow(0 0 34px rgba(92,34,158,.28));will-change:transform,filter;touch-action:pan-y pinch-zoom;cursor:crosshair}
+.shinzo-card .shinzo-illustration:active{filter:drop-shadow(0 0 22px rgba(205,158,255,.8)) drop-shadow(0 0 44px rgba(117,47,199,.5))}
+.shinzo-card .sd-dragon{transform-box:fill-box;transform-origin:center;animation:shinzo-serpent-breathe 5.2s ease-in-out infinite}
+.shinzo-card .sd-orbit{animation:orbit 34s linear infinite;transform-origin:220px 175px}
+.shinzo-card .sd-energy{animation:shinzo-energy-pulse 2.8s ease-in-out infinite}
+.shinzo-card .serpent-eye{animation:shinzo-eye-glow 2.4s ease-in-out infinite alternate}
+@keyframes shinzo-serpent-breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.012)}}
+@keyframes shinzo-aura-breathe{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes shinzo-energy-pulse{0%,100%{opacity:.65}50%{opacity:1}}
+@keyframes shinzo-eye-glow{from{filter:drop-shadow(0 0 3px #c68aff);opacity:.8}to{filter:drop-shadow(0 0 12px #e4c6ff);opacity:1}}
+@media(max-width:680px){.shinzo-card .shinzo-illustration{max-height:330px}}
+@media(prefers-reduced-motion:reduce){.shinzo-card .shinzo-illustration,.shinzo-card .sd-dragon,.shinzo-card .sd-orbit,.shinzo-card .sd-energy,.shinzo-card .serpent-eye,.shinzo-card .realm-art:before{animation:none!important;transition:none!important}}
