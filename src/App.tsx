@@ -251,37 +251,44 @@ function App() {
   },[sectionIds,dossier,project])
 
   useEffect(()=>{
-    let start:{x:number;y:number;time:number}|null=null
-    let lastSwipe=0
-    const onStart=(e:TouchEvent)=>{
-      const target=e.target as Element|null
-      if(e.touches.length!==1||target?.closest('a,button,input,textarea,select,.modal-backdrop,.gesture-nav')){start=null;return}
-      const t=e.touches[0]
-      start={x:t.clientX,y:t.clientY,time:Date.now()}
+    let start:{x:number;y:number;time:number;pointerId:number}|null=null
+    const ignored=(target:EventTarget|null)=>{
+      const el=target instanceof Element?target:null
+      return !!el?.closest('a,button,input,textarea,select,[role="button"],.modal-backdrop,.gesture-nav,.terminal-panel')
     }
-    const onEnd=(e:TouchEvent)=>{
+    const onDown=(e:PointerEvent)=>{
+      if(e.pointerType!=='touch'||!e.isPrimary||ignored(e.target)){start=null;return}
+      start={x:e.clientX,y:e.clientY,time:Date.now(),pointerId:e.pointerId}
+    }
+    const onUp=(e:PointerEvent)=>{
       const s=start
       start=null
-      if(!s||!e.changedTouches.length)return
-      const t=e.changedTouches[0],dx=t.clientX-s.x,dy=t.clientY-s.y
-      if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.2||Date.now()-s.time>1500)return
+      if(!s||e.pointerId!==s.pointerId||Date.now()-s.time>1800)return
+      const dx=e.clientX-s.x,dy=e.clientY-s.y
+      if(Math.abs(dx)<58||Math.abs(dx)<Math.abs(dy)*1.15)return
       let index=0
-      sectionIds.forEach((id,i)=>{const top=document.getElementById(id)?.getBoundingClientRect().top;if(top!==undefined&&top<=window.innerHeight*.35)index=i})
-      if(window.scrollY>=document.documentElement.scrollHeight-window.innerHeight-4)index=sectionIds.length-1
+      sectionIds.forEach((id,i)=>{
+        const top=document.getElementById(id)?.getBoundingClientRect().top
+        if(top!==undefined&&top<=window.innerHeight*.4)index=i
+      })
+      if(window.scrollY>=document.documentElement.scrollHeight-window.innerHeight-6)index=sectionIds.length-1
       const next=Math.max(0,Math.min(sectionIds.length-1,index+(dx<0?1:-1)))
       if(next===index)return
-      lastSwipe=Date.now()
-      document.getElementById(sectionIds[next])?.scrollIntoView({behavior:'smooth',block:'start'})
+      const destination=document.getElementById(sectionIds[next])
+      if(!destination)return
+      destination.scrollIntoView({behavior:'smooth',block:'start'})
       setActiveIndex(next)
-      setMenuSignal(dx<0?'SWIPE / NEXT SECTION':'SWIPE / PREVIOUS SECTION')
+      setMenuSignal(dx<0?'GESTURE / NEXT SECTION':'GESTURE / PREVIOUS SECTION')
     }
     const cancel=()=>{start=null}
-    const click=(e:MouseEvent)=>{if(Date.now()-lastSwipe<350){e.preventDefault();e.stopPropagation()}}
-    document.addEventListener('touchstart',onStart,{capture:true,passive:true})
-    document.addEventListener('touchend',onEnd,{capture:true,passive:true})
-    document.addEventListener('touchcancel',cancel,true)
-    document.addEventListener('click',click,true)
-    return ()=>{document.removeEventListener('touchstart',onStart,true);document.removeEventListener('touchend',onEnd,true);document.removeEventListener('touchcancel',cancel,true);document.removeEventListener('click',click,true)}
+    document.addEventListener('pointerdown',onDown,{capture:true,passive:true})
+    document.addEventListener('pointerup',onUp,{capture:true,passive:true})
+    document.addEventListener('pointercancel',cancel,true)
+    return ()=>{
+      document.removeEventListener('pointerdown',onDown,true)
+      document.removeEventListener('pointerup',onUp,true)
+      document.removeEventListener('pointercancel',cancel,true)
+    }
   },[sectionIds])
 
   return <div ref={rootRef} className="app-shell">
