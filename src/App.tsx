@@ -132,10 +132,10 @@ function DossierModal({ dossier, close }: { dossier: Dossier; close: () => void 
   if (!dossier) return null
   const isGreen = dossier === 'threxia'
   const title = isGreen ? 'THREXIA' : 'SHINZO'
-  const subtitle = isGreen ? 'PHOENIX PROTOCOL / DEFENSIVE INTELLIGENCE' : 'DRAGON PROTOCOL / OFFENSIVE INTELLIGENCE'
+  const subtitle = isGreen ? 'PHOENIX PROTOCOL / DEFENSIVE INTELLIGENCE' : 'SERPENT PROTOCOL / OFFENSIVE INTELLIGENCE'
   const body = isGreen
     ? 'An AI-powered defensive security platform concept focused on unifying security telemetry, detection engineering, AI-assisted investigation, threat-intelligence enrichment and governed response workflows. The Phoenix represents resilience, protection and recovery. This is an evolving personal initiative.'
-    : 'An AI-assisted offensive security platform concept for authorized reconnaissance, tool orchestration, vulnerability analysis, evidence capture and report generation. The Dragon represents precision, power and controlled execution. Any active testing is intended to remain within explicitly authorized scope and human approval.'
+    : 'An AI-assisted offensive security platform concept for authorized reconnaissance, tool orchestration, vulnerability analysis, evidence capture and report generation. The Serpent represents precision, patience and controlled execution. Any active testing is intended to remain within explicitly authorized scope and human approval.'
   const tools = isGreen
     ? ['Python','FastAPI','React','TypeScript','Kafka','PostgreSQL','Sigma','LangGraph','LangChain','Gemini','ChromaDB','Sentence Transformers','MCP','MITRE ATT&CK','Docker','Pytest']
     : ['Python','Linux','Nmap','Burp Suite','Reconnaissance','Vulnerability Analysis','AI-assisted Reporting','Human Approval']
