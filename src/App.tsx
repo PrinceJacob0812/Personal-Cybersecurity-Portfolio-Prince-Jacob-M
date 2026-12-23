@@ -1,4 +1,3 @@
-import SerpentScene from './SerpentScene'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion'
@@ -98,7 +97,20 @@ function HeroScene() {
 }
 
 function ShinzoArtwork() {
-  return <SerpentScene />
+  return <motion.img
+    className="shinzo-premium-art"
+    src={asset("shinzo-premium-serpent.png")}
+    alt="SHINZO cinematic violet cybernetic serpent"
+    animate={{ y: [0, -5, 0], scale: [1, 1.015, 1], rotateZ: [0, -0.4, 0] }}
+    transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut" }}
+    whileHover={{ scale: 1.045, rotateY: 5 }}
+    style={{
+      display: "block", width: "100%", height: "100%", maxHeight: 410,
+      objectFit: "contain", mixBlendMode: "screen",
+      filter: "drop-shadow(0 0 18px rgba(168, 91, 255, .58)) drop-shadow(0 0 42px rgba(120, 48, 210, .34))",
+      transformOrigin: "center"
+    }}
+  />
 }
 
 function MagneticButton({ children, href, primary = false }: { children: ReactNode; href: string; primary?: boolean }) {
